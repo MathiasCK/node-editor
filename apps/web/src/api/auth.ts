@@ -1,4 +1,4 @@
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { useLoading, useSession } from "~/hooks";
 import { env } from "~/lib/env";
 import type { Role, User, UserWithToken } from "~/lib/types";

@@ -1,5 +1,5 @@
-import toast from "react-hot-toast";
 import { getConnectedEdges, type Node } from "reactflow";
+import { toast } from "sonner";
 import { useLoading, useSession, useStore } from "~/hooks";
 import { env } from "~/lib/env";
 import type { UpdateNode } from "~/lib/types";

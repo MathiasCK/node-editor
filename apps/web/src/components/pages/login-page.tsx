@@ -1,9 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { tryCatch } from "@mckio/utils";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
-import { login } from "~/api/auth";
+import { rpc } from "#rpc";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import {
@@ -22,6 +25,7 @@ const formSchema = z.object({
 });
 
 export const LoginPage = () => {
+	const router = useRouter();
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
@@ -30,8 +34,14 @@ export const LoginPage = () => {
 		},
 	});
 
-	const handleSubmit = async (values: z.infer<typeof formSchema>) =>
-		await login(values.username, values.password);
+	const handleSubmit = async (values: z.infer<typeof formSchema>) => {
+		const [, error] = await tryCatch(rpc.auth.login(values));
+
+		if (error) return toast.error("Invalid credentials");
+
+		router.replace("/");
+		router.refresh();
+	};
 
 	return (
 		<section className="flex h-screen w-screen items-center justify-center">

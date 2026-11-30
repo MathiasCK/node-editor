@@ -23,11 +23,6 @@ interface LoginResponse {
 }
 
 export const authRouter = {
-	/**
-	 * The one unauthenticated procedure. The token never reaches the browser —
-	 * it goes straight into an httpOnly cookie so server components can call the
-	 * API on the user's behalf.
-	 */
 	login: publicProcedure.input(credentialsSchema).handler(async ({ input }) => {
 		const [data, error] = await tryCatch(
 			api<LoginResponse>("/api/auth/login", {

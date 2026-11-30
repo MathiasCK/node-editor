@@ -1,3 +1,7 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import * as React from "react";
 import { shallow } from "zustand/shallow";
 import {
@@ -8,8 +12,9 @@ import {
 	NavigationMenuList,
 	NavigationMenuTrigger,
 } from "~/components/ui/navigation-menu";
-import { storeSelector, useSession, useStore, useTheme } from "~/hooks";
-import { AppPage, type AspectType, type NavItem, NodeType } from "~/lib/types";
+import { storeSelector, useStore, useTheme } from "~/hooks";
+import type { SessionUser } from "~/lib/session";
+import { type AspectType, type NavItem, NodeType } from "~/lib/types";
 import { cn } from "~/lib/utils";
 import { addNode } from "~/lib/utils/nodes";
 import {
@@ -116,20 +121,25 @@ const navItems: NavItem[] = [
 	},
 ];
 
-const Navbar = () => {
+export interface NavbarProps {
+	user?: SessionUser;
+}
+
+const Navbar = ({ user }: NavbarProps) => {
 	const { nodes } = useStore(storeSelector, shallow);
-	const { user } = useSession();
 	const { theme } = useTheme();
-	const { currentPage, setDashboard } = useSession();
+	const pathname = usePathname();
+	const isGraph = pathname === "/";
+	const isLogin = pathname === "/login";
 
 	return (
 		<NavigationMenu className="fixed h-12 border-b bg-white dark:bg-navbar-dark">
 			<div className="flex w-full items-center justify-between ">
 				<div className="flex items-center ">
-					<span className="cursor-pointer" onClick={() => setDashboard(false)}>
+					<Link href="/" className="cursor-pointer">
 						<img src={`/logo-${theme}.png`} alt="Logo" className="h-14 p-4" />
-					</span>
-					{currentPage === AppPage.Home && (
+					</Link>
+					{isGraph && (
 						<NavigationMenuList>
 							{navItems.map((node) => (
 								<NavigationMenuItem key={node.title}>
@@ -161,18 +171,16 @@ const Navbar = () => {
 					)}
 				</div>
 				<div className="flex items-center justify-center">
-					{currentPage !== AppPage.Login && user?.role === "admin" && (
-						<ManageUsers />
-					)}
-					{currentPage === AppPage.Home && nodes.length > 0 && (
+					{!isLogin && user?.role === "admin" && <ManageUsers />}
+					{isGraph && nodes.length > 0 && (
 						<>
 							<Reset />
 							<DownloadNodes />
 						</>
 					)}
-					{currentPage === AppPage.Home && <UploadFiles />}
+					{isGraph && <UploadFiles />}
 					<ThemeToggle />
-					{currentPage !== AppPage.Login && <Logout />}
+					{!isLogin && <Logout />}
 				</div>
 			</div>
 		</NavigationMenu>

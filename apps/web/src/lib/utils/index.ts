@@ -1,6 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
-import toast from "react-hot-toast";
 import { type Node, Position } from "reactflow";
+import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 import { v4 as uuidv4 } from "uuid";
 import { useSidebar, useStore } from "~/hooks";

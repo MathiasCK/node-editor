@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 
 const SESSION_COOKIE = "node-editor-session";
 
-/** Seven days, matching the `Expires` the API signs into the token. */
 const MAX_AGE = 60 * 60 * 24 * 7;
 
 export type Role = "admin" | "user";
@@ -19,13 +18,6 @@ export interface Session {
 	user: SessionUser;
 }
 
-/**
- * Reads the claims the API signs in (`apps/api/DAL/JWT.cs`: id, username, role)
- * *without* verifying the signature — Next has no access to the signing key.
- * That's fine because nothing here is a security decision: the API re-validates
- * the token on every request, so a forged cookie buys a nicer-looking nav bar
- * and a wall of 401s.
- */
 const readClaims = async (token: string) => {
 	const payload = token.split(".")[1];
 
@@ -37,8 +29,6 @@ const readClaims = async (token: string) => {
 
 	if (error || !claims?.id || !claims?.username) return null;
 
-	// `claims` is `any` out of JSON.parse, so the shape is pinned here rather
-	// than on the signature — otherwise `role` widens to `string`.
 	const user: SessionUser = {
 		id: claims.id,
 		username: claims.username,

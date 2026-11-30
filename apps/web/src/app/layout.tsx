@@ -1,21 +1,19 @@
 import "~/app/globals.css";
-import type { Metadata } from "next";
 import { Toaster } from "sonner";
 import { Providers } from "~/app/providers";
+import Navbar from "~/components/ui/Navbar/Navbar";
+import { getSession } from "~/lib/session";
 
-export const metadata: Metadata = {
-	title: {
-		default: "Node Editor",
-		template: "%s · Node Editor",
-	},
-	description: "Create, connect and manage nodes and the edges between them.",
-};
+const RootLayout = async ({ children }: LayoutProps<"/">) => {
+	const session = await getSession();
 
-const RootLayout = ({ children }: LayoutProps<"/">) => {
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body>
-				<Providers>{children}</Providers>
+				<Providers>
+					<Navbar user={session?.user} />
+					{children}
+				</Providers>
 				<Toaster richColors position="top-center" />
 			</body>
 		</html>

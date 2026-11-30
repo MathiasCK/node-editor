@@ -1,5 +1,5 @@
-import toast from "react-hot-toast";
 import type { Edge, Node } from "reactflow";
+import { toast } from "sonner";
 import { v4 as uuidv4 } from "uuid";
 import { createNode, updateNode } from "~/api/nodes";
 import { useSession, useStore } from "~/hooks";

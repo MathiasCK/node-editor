@@ -14,10 +14,16 @@ export const env = createEnv({
 			.string()
 			.min(1)
 			.describe("Origin of @node-editor/api — the ASP.NET Core backend"),
+		NEXT_PUBLIC_SITE_URL: z
+			.string()
+			.url()
+			.default("http://localhost:3000")
+			.describe("Public origin of this app, used to build canonical URLs"),
 	},
 	runtimeEnv: {
 		API_URL: process.env.API_URL,
 		NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+		NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
 	},
 	emptyStringAsUndefined: true,
 });

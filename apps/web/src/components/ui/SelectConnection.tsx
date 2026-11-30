@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { shallow } from "zustand/shallow";
 import { storeSelector, useConnection, useStore } from "~/hooks";
 import { buttonVariants } from "~/lib/config";

@@ -69,10 +69,6 @@ export interface RoleCellProps {
 	username: string;
 }
 
-/**
- * A column's `cell` is called as a plain function, not mounted as a component,
- * so hooks can only live in a real component like this one.
- */
 const RoleCell = ({ role, id, username }: RoleCellProps) => {
 	const queryClient = useQueryClient();
 

@@ -1,5 +1,10 @@
+"use client";
+
+import { tryCatch } from "@mckio/utils";
 import { LogOut } from "lucide-react";
-import { useSession } from "~/hooks";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { rpc } from "#rpc";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -10,16 +15,26 @@ import {
 	AlertDialogHeader,
 	AlertDialogTitle,
 	AlertDialogTrigger,
-} from "../../alert-dialog";
+} from "~/components/ui/alert-dialog";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
-} from "../../tooltip";
+} from "~/components/ui/tooltip";
 
 const LogoutConfirm = () => {
-	const { logout } = useSession();
+	const router = useRouter();
+
+	const handleLogout = async () => {
+		const [, error] = await tryCatch(rpc.auth.logout());
+
+		if (error) return toast.error("Could not log out");
+
+		router.replace("/login");
+		router.refresh();
+	};
+
 	return (
 		<AlertDialog>
 			<AlertDialogTrigger asChild>
@@ -37,28 +52,24 @@ const LogoutConfirm = () => {
 				</AlertDialogHeader>
 				<AlertDialogFooter>
 					<AlertDialogCancel>Cancel</AlertDialogCancel>
-					<AlertDialogAction onClick={() => logout()}>
-						Continue
-					</AlertDialogAction>
+					<AlertDialogAction onClick={handleLogout}>Continue</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>
 		</AlertDialog>
 	);
 };
 
-const Logout = () => {
-	return (
-		<TooltipProvider>
-			<Tooltip>
-				<TooltipTrigger>
-					<LogoutConfirm />
-				</TooltipTrigger>
-				<TooltipContent>
-					<p className="text-xs text-gray-500 dark:text-gray-400">Log out</p>
-				</TooltipContent>
-			</Tooltip>
-		</TooltipProvider>
-	);
-};
+const Logout = () => (
+	<TooltipProvider>
+		<Tooltip>
+			<TooltipTrigger>
+				<LogoutConfirm />
+			</TooltipTrigger>
+			<TooltipContent>
+				<p className="text-gray-500 text-xs dark:text-gray-400">Log out</p>
+			</TooltipContent>
+		</Tooltip>
+	</TooltipProvider>
+);
 
 export default Logout;

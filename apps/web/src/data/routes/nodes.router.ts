@@ -21,7 +21,6 @@ const upstream = async <T>(call: Promise<T>, message: string) => {
 };
 
 export const nodesRouter = {
-	/** `GET /api/nodes/{userId}/all` — the API scopes nodes by their creator. */
 	list: authedProcedure.handler(async ({ context }) => {
 		const { token, user } = requireSession(context);
 
@@ -81,7 +80,6 @@ export const nodesRouter = {
 			);
 		}),
 
-	/** `DELETE /api/nodes/{userId}/all` — the "reset" button in the navbar. */
 	removeAll: authedProcedure.handler(async ({ context }) => {
 		const { token, user } = requireSession(context);
 
