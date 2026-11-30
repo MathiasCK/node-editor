@@ -54,7 +54,6 @@ export const generateNewNodeId = (currentId: string): string => {
 	return `terminal-${uuidv4()}`;
 };
 
-// Triggered when node is clicked in canvas & opens sidebar
 export const displayNode = (nodeId: string) => {
 	const nodes = getNodes();
 

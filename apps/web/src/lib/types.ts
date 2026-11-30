@@ -1,11 +1,5 @@
 import type { Edge, EdgeProps, NodeProps } from "reactflow";
 
-export enum AppPage {
-	Home = "home",
-	Login = "login",
-	Dashboard = "dashboard",
-}
-
 export enum AspectType {
 	Function = "function",
 	Product = "product",
@@ -140,17 +134,6 @@ export type RelationKeysWithChildren = {
 
 export type EdgeWithEdgeId = Edge & {
 	edgeId: string;
-};
-
-export type User = {
-	id: string;
-	username: string;
-	role: Role;
-};
-
-export type UserWithToken = {
-	user: User;
-	token: string;
 };
 
 type CommonData = {

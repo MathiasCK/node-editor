@@ -91,7 +91,6 @@ const UploadFileDialog = () => {
 
 			const idsToReplace: Record<string, string> = {};
 
-			// Make sure node data is updated with new data
 			for (const node of dataToUpload.nodes) {
 				const currentDate = Date.now();
 				node.data.createdBy = user?.id;
@@ -105,7 +104,6 @@ const UploadFileDialog = () => {
 				const newNodeId = generateNewNodeId(node.id);
 				idsToReplace[node.id] = newNodeId;
 
-				// Make sure all edges with relation to old node ids are updated with new ones
 				for (const edge of connectedEdges) {
 					edge.id = edge.id.replace(node.id, newNodeId);
 					edge.data.createdBy = user?.id;
@@ -120,7 +118,6 @@ const UploadFileDialog = () => {
 				node.id = newNodeId;
 			}
 
-			// Make sure all nodes with relation to old node ids are updated with new ones
 			for (const node of dataToUpload.nodes) {
 				for (const key in node.data) {
 					if (typeof node.data[key] === "string") {

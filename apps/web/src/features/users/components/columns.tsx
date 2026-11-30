@@ -42,7 +42,7 @@ import {
 	useUpdatePassword,
 	useUpdateUserRole,
 } from "~/features/users/hooks/useUsers";
-import type { Role, User } from "~/lib/types";
+import type { Role, SessionUser } from "~/lib/session";
 import { cn } from "~/lib/utils";
 
 const formSchema = z
@@ -210,7 +210,7 @@ const UpdatePassword = ({
 	);
 };
 
-export const columns: ColumnDef<User>[] = [
+export const columns: ColumnDef<SessionUser>[] = [
 	{
 		accessorKey: "id",
 		header: "Id",

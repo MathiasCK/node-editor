@@ -1,5 +1,6 @@
 import { tryCatch } from "@mckio/utils";
 import { RPCError } from "@mrpc/core";
+import { FetchError } from "ofetch";
 import { z } from "zod";
 import {
 	adminProcedure,
@@ -22,6 +23,9 @@ interface LoginResponse {
 	user: SessionUser;
 }
 
+const isFetchError = (error: unknown): error is FetchError =>
+	error instanceof FetchError;
+
 export const authRouter = {
 	login: publicProcedure.input(credentialsSchema).handler(async ({ input }) => {
 		const [data, error] = await tryCatch(
@@ -31,7 +35,19 @@ export const authRouter = {
 			}),
 		);
 
-		if (error || !data?.token) {
+		if (error) {
+			const status = isFetchError(error) ? error.response?.status : undefined;
+
+			if (status === 400 || status === 401) {
+				throw new RPCError("UNAUTHORIZED", { message: "Invalid credentials" });
+			}
+
+			throw new RPCError("INTERNAL_SERVER_ERROR", {
+				message: "Could not reach the API",
+			});
+		}
+
+		if (!data?.token) {
 			throw new RPCError("UNAUTHORIZED", { message: "Invalid credentials" });
 		}
 

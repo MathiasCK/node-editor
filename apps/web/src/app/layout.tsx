@@ -1,7 +1,8 @@
 import "~/app/globals.css";
 import { Toaster } from "sonner";
 import { Providers } from "~/app/providers";
-import { Navbar } from "~/components/navbar/navbar";
+import { Loader } from "~/components/loader";
+import { Navbar } from "~/components/navbar";
 import { getSession } from "~/lib/session";
 
 const RootLayout = async ({ children }: LayoutProps<"/">) => {
@@ -12,6 +13,7 @@ const RootLayout = async ({ children }: LayoutProps<"/">) => {
 			<body>
 				<Providers user={session?.user ?? null}>
 					<Navbar user={session?.user} />
+					<Loader />
 					{children}
 				</Providers>
 				<Toaster richColors position="top-center" />

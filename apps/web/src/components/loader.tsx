@@ -1,3 +1,5 @@
+"use client";
+
 import { useLoading } from "~/hooks";
 
 export const Loader = () => {

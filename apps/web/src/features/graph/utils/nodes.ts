@@ -16,30 +16,23 @@ import {
 } from "~/lib/types";
 import { isBlock, isTerminal } from ".";
 
-// Set properties for nodes. NodeRelation is an array of objects with nodeId, relation, and relations properties
 export const handleNewNodeRelations = (newNodeRelations: NodeRelation[]) => {
-	// Get nodes from app state
 	const nodes = getNodes();
 
-	// Loop through each new node relation
 	for (const relation of newNodeRelations) {
 		const nodeToUpdate = nodes.find((node) => node.id === relation.nodeId);
 		const index = nodes.findIndex((node) => node.id === relation.nodeId);
 
 		if (!nodeToUpdate || index === -1) return;
 
-		// One to one relation
 		if (relation.relation) {
 			Object.keys(relation.relation).forEach((keyToUpdate) => {
-				// Update the node with the new relation
 				nodeToUpdate.data[keyToUpdate] = relation.relation?.[keyToUpdate];
 			});
 		}
 
-		// One to many relation
 		if (relation.relations) {
 			Object.keys(relation.relations).forEach((r) => {
-				// Update the node with the new relation
 				nodeToUpdate.data[r] = [
 					...(nodeToUpdate.data[r] ?? []),
 					relation.relations?.[r],
@@ -51,12 +44,10 @@ export const handleNewNodeRelations = (newNodeRelations: NodeRelation[]) => {
 	}
 };
 
-// This function triggers when a node is created
 export const addNode = async (aspect: AspectType, type: NodeType) => {
 	const nodes = getNodes();
 	const user = store.get(sessionUserAtom);
 
-	// Label num is 0 or the highest node number even though nodes are deleted
 	const labelNum =
 		nodes.length === 0
 			? "0"
@@ -93,17 +84,14 @@ export const addNode = async (aspect: AspectType, type: NodeType) => {
 		},
 	};
 
-	// /api/nodes POST request
 	await createNode(newNode);
 };
-// This function is called to update props of a node when a connection is deleted or a node connected to it is deleted
 export const updateNodeRelations = async (
 	currentEdge: Edge,
 	nodeIdToDelete?: string,
 ) => {
 	const nodes = getNodes();
 
-	// Deleting a terminal -> terminal connection
 	if (
 		isTerminal(currentEdge.source ?? "") &&
 		isTerminal(currentEdge.target ?? "")
@@ -119,13 +107,11 @@ export const updateNodeRelations = async (
 		if (!sourceTerminal || !targetTerminal) return;
 
 		if (targetTerminal.id !== nodeIdToDelete) {
-			// Set transferedBy property to empty string
 			targetTerminal.data.transferedBy = "";
 			await updateNode(targetTerminal.id);
 		}
 
 		if (sourceTerminal.id !== nodeIdToDelete) {
-			// Set transfersTo property to empty string
 			sourceTerminal.data.transfersTo = "";
 			await updateNode(sourceTerminal.id);
 		}
@@ -133,7 +119,6 @@ export const updateNodeRelations = async (
 		return;
 	}
 
-	// Deleting a terminal -> block connection
 	if (
 		isTerminal(currentEdge.source ?? "") &&
 		isBlock(currentEdge.target ?? "")
@@ -144,7 +129,6 @@ export const updateNodeRelations = async (
 		if (!terminal || !block) return;
 
 		if (terminal.id !== nodeIdToDelete) {
-			// Set terminalOf property to empty string for terminal
 			terminal.data.terminalOf = "";
 			await updateNode(terminal.id);
 		}
@@ -154,14 +138,12 @@ export const updateNodeRelations = async (
 				(t: { id: string }) => t.id !== terminal.id,
 			);
 
-			// Remove terminal from terminals array for block
 			block.data.terminals = filteredTerminals.length ? filteredTerminals : [];
 			await updateNode(block.id);
 		}
 		return;
 	}
 
-	// Deleting a block -> terminal connection
 	if (
 		isTerminal(currentEdge.target ?? "") &&
 		isBlock(currentEdge.source ?? "")
@@ -172,7 +154,6 @@ export const updateNodeRelations = async (
 		if (!terminal || !block) return;
 
 		if (terminal.id !== nodeIdToDelete) {
-			// Set terminalOf property to empty string for terminal
 			terminal.data.terminalOf = "";
 			await updateNode(terminal.id);
 		}
@@ -181,15 +162,12 @@ export const updateNodeRelations = async (
 			const filteredTerminals = block.data.terminals.filter(
 				(t: { id: string }) => t.id !== terminal.id,
 			);
-			// Remove terminal from terminals array for block
 			block.data.terminals = filteredTerminals.length ? filteredTerminals : [];
 			await updateNode(block.id);
 		}
 		return;
 	}
 
-	// Deleting a conneected edge
-	// Can be between blocks -> terminal, block -> connector, terminal -> connector
 	if (currentEdge.type === EdgeType.Connected) {
 		const sourceNode = nodes.find((node) => node.id === currentEdge.source);
 		const targetNode = nodes.find((node) => node.id === currentEdge.target);
@@ -200,7 +178,6 @@ export const updateNodeRelations = async (
 			const filteredConnectedTo = sourceNode.data.connectedTo.filter(
 				(conn: { id: string }) => conn.id !== targetNode.id,
 			);
-			// Remove targetNode id from connectedTo property for source node
 			sourceNode.data.connectedTo =
 				filteredConnectedTo.length > 0 ? filteredConnectedTo : [];
 			await updateNode(sourceNode.id);
@@ -210,7 +187,6 @@ export const updateNodeRelations = async (
 			const filteredConnectedBy = targetNode.data.connectedBy.filter(
 				(conn: { id: string }) => conn.id !== sourceNode.id,
 			);
-			// Remove sourceNode id from connectedBy property for target node
 			targetNode.data.connectedBy =
 				filteredConnectedBy.length > 0 ? filteredConnectedBy : [];
 			await updateNode(targetNode.id);
@@ -218,8 +194,6 @@ export const updateNodeRelations = async (
 		return;
 	}
 
-	// Deleting a part edge
-	// Can be between block -> block, block -> connector
 	if (currentEdge.type === EdgeType.Part) {
 		const sourceNode = nodes.find((node) => node.id === currentEdge.source);
 		const targetNode = nodes.find((node) => node.id === currentEdge.target);
@@ -230,7 +204,6 @@ export const updateNodeRelations = async (
 			const filteredDirectParts = targetNode.data.directParts.filter(
 				(part: { id: string }) => part.id !== currentEdge.source,
 			);
-			// Remove sourceNode id from directParts property for target node
 			targetNode.data.directParts =
 				filteredDirectParts.length > 0 ? filteredDirectParts : [];
 
@@ -238,7 +211,6 @@ export const updateNodeRelations = async (
 				(child: { id: string }) => child.id !== currentEdge.source,
 			);
 
-			// Remove sourceNode id from children property for target node
 			targetNode.data.children = filteredChildren.length
 				? filteredChildren
 				: [];
@@ -247,9 +219,7 @@ export const updateNodeRelations = async (
 		}
 
 		if (sourceNode.id !== nodeIdToDelete) {
-			// Set directPartOf property to empty string for source node
 			sourceNode.data.directPartOf = "";
-			// Set parent property to void for source node
 			sourceNode.data.parent = "void";
 			await updateNode(sourceNode.id);
 		}
@@ -257,8 +227,6 @@ export const updateNodeRelations = async (
 		return;
 	}
 
-	// Deleting a fulfilled edge
-	// Can be between block -> block
 	if (currentEdge.type === EdgeType.Fulfilled) {
 		const sourceNode = nodes.find((node) => node.id === currentEdge.source);
 		const targetNode = nodes.find((node) => node.id === currentEdge.target);
@@ -269,7 +237,6 @@ export const updateNodeRelations = async (
 			const filteredFulfills = targetNode.data.fulfills.filter(
 				(node: { id: string }) => node.id !== currentEdge.source,
 			);
-			// Remove sourceNode id from fulfills property for target node
 			targetNode.data.fulfills =
 				filteredFulfills.length > 0 ? filteredFulfills : [];
 
@@ -280,7 +247,6 @@ export const updateNodeRelations = async (
 			const filteredFulfilledBy = sourceNode.data.fulfilledBy.filter(
 				(node: { id: string }) => node.id !== currentEdge.target,
 			);
-			// Remove targetNode id from fulfilledBy property for source node
 			sourceNode.data.fulfilledBy =
 				filteredFulfilledBy.length > 0 ? filteredFulfilledBy : [];
 
@@ -291,7 +257,6 @@ export const updateNodeRelations = async (
 	}
 };
 
-// Display node relations if they are not empty in sidebar when node is clicked on canvas & sidebar is displayed
 export const getNodeRelations = (
 	currentNode: CustomNodeProps,
 ): RelationKeysWithChildren[] => {
@@ -330,7 +295,6 @@ export const getNodeRelations = (
 	);
 };
 
-// Triggered when edge connection is updated
 export const updateNodeConnectionData = async (
 	sourceNodeId: string,
 	targetNodeId: string,
@@ -338,7 +302,6 @@ export const updateNodeConnectionData = async (
 	newConnection: EdgeType,
 ): Promise<boolean> => {
 	const nodes = getNodes();
-	// Find source and target nodes from app state
 	const targetNode = nodes.find((node) => node.id === targetNodeId);
 	const sourceNode = nodes.find((node) => node.id === sourceNodeId);
 
@@ -349,24 +312,18 @@ export const updateNodeConnectionData = async (
 		return false;
 	}
 
-	// If connection to update is part
 	if (oldConnection === EdgeType.Part) {
 		const filteredParts = targetNode.data.directParts.filter(
 			(part: { id: string }) => part.id !== sourceNodeId,
 		);
 
-		// Remove sourceNode id from directParts property for target node
 		targetNode.data.directParts = filteredParts.length > 0 ? filteredParts : [];
-		// Set directPartOf property to empty string for source node
 		sourceNode.data.directPartOf = "";
-	}
-	// If connection to update is connected
-	else if (oldConnection === EdgeType.Connected) {
+	} else if (oldConnection === EdgeType.Connected) {
 		const filteredConnectedBy = targetNode.data.connectedBy.filter(
 			(node: { id: string }) => node.id !== sourceNodeId,
 		);
 
-		// Remove sourceNode id from connectedBy property for target node
 		targetNode.data.connectedBy =
 			filteredConnectedBy.length > 0 ? filteredConnectedBy : [];
 
@@ -374,66 +331,50 @@ export const updateNodeConnectionData = async (
 			(node: { id: string }) => node.id !== targetNodeId,
 		);
 
-		// Remove targetNode id from connectedTo property for source node
 		sourceNode.data.connectedTo =
 			filteredConnectedTo.length > 0 ? filteredConnectedTo : [];
-	}
-	// If connection to update is fulfilled
-	else {
+	} else {
 		const filteredFulfilledBy = sourceNode.data.fulfilledBy.filter(
 			(node: { id: string }) => node.id !== targetNodeId,
 		);
-		// Remove targetNode id from fulfilledBy property for source node
 		sourceNode.data.fulfilledBy =
 			filteredFulfilledBy.length > 0 ? filteredFulfilledBy : [];
 
 		const filteredFulfills = targetNode.data.fulfills.filter(
 			(node: { id: string }) => node.id !== sourceNodeId,
 		);
-		// Remove sourceNode id from fulfills property for target node
 		targetNode.data.fulfills =
 			filteredFulfills.length > 0 ? filteredFulfills : [];
 	}
 
-	// If new connection is part
 	if (newConnection === EdgeType.Part) {
-		// Set directPartOf property to targetNodeId for source node
 		sourceNode.data.directPartOf = targetNodeId;
-		// Add targetNodeId to directParts property for target node
 		targetNode.data.directParts = [
 			...(targetNode.data.directParts ?? []),
 			{
 				id: sourceNodeId,
 			},
 		];
-	}
-	// If new connection is connected
-	else if (newConnection === EdgeType.Connected) {
-		// Add targetNodeId to connectedTo property for source node
+	} else if (newConnection === EdgeType.Connected) {
 		sourceNode.data.connectedTo = [
 			...(sourceNode.data.connectedTo ?? []),
 			{
 				id: targetNodeId,
 			},
 		];
-		// Add sourceNodeId to connectedBy property for target node
 		targetNode.data.connectedBy = [
 			...(targetNode.data.connectedBy ?? []),
 			{
 				id: sourceNodeId,
 			},
 		];
-	}
-	// If new connection is fulfilled
-	else {
-		// Add targetNodeId to fulfilledBy property for source node
+	} else {
 		sourceNode.data.fulfilledBy = [
 			...(sourceNode.data.fulfilledBy ?? []),
 			{
 				id: targetNodeId,
 			},
 		];
-		// Add sourceNodeId to fulfills property for target node
 		targetNode.data.fulfills = [
 			...(targetNode.data.fulfills ?? []),
 			{
@@ -441,7 +382,6 @@ export const updateNodeConnectionData = async (
 			},
 		];
 	}
-	// Update source and target node
 	await updateNode(sourceNode.id);
 	await updateNode(targetNode.id);
 

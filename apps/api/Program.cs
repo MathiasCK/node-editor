@@ -64,10 +64,10 @@ using (var scope = app.Services.CreateScope())
 if (!app.Environment.IsDevelopment())
 {
     app.UseHsts();
+    app.UseHttpsRedirection();
 }
 DbInit.Seed(app);
 
-app.UseHttpsRedirection();
 
 app.UseRouting();
 
