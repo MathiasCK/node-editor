@@ -1,8 +1,10 @@
 import type { Edge, Node } from "reactflow";
 import { toast } from "sonner";
 import { v4 as uuidv4 } from "uuid";
-import { createNode, updateNode } from "~/api/nodes";
-import { useSession, useStore } from "~/hooks";
+import { useStore } from "~/hooks";
+import { sessionUserAtom } from "~/hooks/useSessionUser";
+import { createNode, updateNode } from "~/lib/graph/nodes";
+import { store } from "~/lib/store";
 import {
 	type AspectType,
 	type CustomNodeProps,
@@ -52,7 +54,7 @@ export const handleNewNodeRelations = (newNodeRelations: NodeRelation[]) => {
 // This function triggers when a node is created
 export const addNode = async (aspect: AspectType, type: NodeType) => {
 	const { nodes } = useStore.getState();
-	const { user } = useSession.getState();
+	const user = store.get(sessionUserAtom);
 
 	// Label num is 0 or the highest node number even though nodes are deleted
 	const labelNum =

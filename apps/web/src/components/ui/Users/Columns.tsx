@@ -1,13 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown, MoreHorizontal } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { deleteUser, updatePassword, updateUserRole } from "~/api/auth";
 import {
 	Dialog,
 	DialogContent,
@@ -23,6 +21,11 @@ import {
 	FormLabel,
 	FormMessage,
 } from "~/components/ui/form";
+import {
+	useDeleteUser,
+	useUpdatePassword,
+	useUpdateUserRole,
+} from "~/hooks/useUsers";
 import type { Role, User } from "~/lib/types";
 import { cn } from "~/lib/utils";
 import { Button } from "../button";
@@ -70,16 +73,13 @@ export interface RoleCellProps {
 }
 
 const RoleCell = ({ role, id, username }: RoleCellProps) => {
-	const queryClient = useQueryClient();
+	const { mutate: updateRole } = useUpdateUserRole();
 
 	return (
 		<Select
 			disabled={username === "admin"}
 			value={role}
-			onValueChange={(e) => {
-				updateUserRole(id, e as Role);
-				queryClient.invalidateQueries({ queryKey: ["users"] });
-			}}
+			onValueChange={(role) => updateRole({ id, role: role as Role })}
 		>
 			<SelectTrigger>
 				<SelectValue placeholder={role} />
@@ -101,7 +101,7 @@ export interface UserActionsProps {
 
 const UserActions = ({ username, id }: UserActionsProps) => {
 	const [dialogOpen, setDialogOpen] = useState<boolean>(false);
-	const queryClient = useQueryClient();
+	const { mutate: deleteUser } = useDeleteUser();
 	return (
 		<Dialog
 			open={dialogOpen}
@@ -124,12 +124,7 @@ const UserActions = ({ username, id }: UserActionsProps) => {
 						className={cn("", {
 							hidden: username === "admin",
 						})}
-						onClick={() => {
-							deleteUser(id);
-							queryClient.invalidateQueries({
-								queryKey: ["users"],
-							});
-						}}
+						onClick={() => deleteUser(id)}
 					>
 						Delete user
 					</DropdownMenuItem>
@@ -152,6 +147,7 @@ const UpdatePassword = ({
 	id: string;
 	setDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
+	const { mutate: updatePassword } = useUpdatePassword();
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
@@ -160,13 +156,16 @@ const UpdatePassword = ({
 		},
 	});
 
-	const handleSubmit = async (values: z.infer<typeof formSchema>) => {
-		const success = await updatePassword(id, values.password);
-
-		if (success) {
-			form.reset();
-			setDialogOpen(false);
-		}
+	const handleSubmit = (values: z.infer<typeof formSchema>) => {
+		updatePassword(
+			{ id, password: values.password },
+			{
+				onSuccess: () => {
+					form.reset();
+					setDialogOpen(false);
+				},
+			},
+		);
 	};
 
 	return (

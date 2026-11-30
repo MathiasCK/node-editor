@@ -1,19 +1,9 @@
 import { tryCatch } from "@mckio/utils";
 import { RPCError } from "@mrpc/core";
+import type { Edge } from "reactflow";
 import { z } from "zod";
 import { authedProcedure, requireSession } from "~/data";
 import { authedApi } from "~/lib/api";
-import type { EdgeData, EdgeType } from "~/lib/types";
-
-export interface ApiEdge {
-	id: string;
-	source: string;
-	sourceHandle: string;
-	target: string;
-	targetHandle: string;
-	type: EdgeType;
-	data: EdgeData;
-}
 
 const upstream = async <T>(call: Promise<T>, message: string) => {
 	const [data, error] = await tryCatch(call);
@@ -28,7 +18,7 @@ export const edgesRouter = {
 		const { token, user } = requireSession(context);
 
 		return upstream(
-			authedApi(token)<ApiEdge[]>(`/api/edges/${user.id}/all`),
+			authedApi(token)<Edge[]>(`/api/edges/${user.id}/all`),
 			"Could not load edges",
 		);
 	}),
@@ -39,18 +29,18 @@ export const edgesRouter = {
 			const { token } = requireSession(context);
 
 			return upstream(
-				authedApi(token)<ApiEdge>(`/api/edges/${id}`),
+				authedApi(token)<Edge>(`/api/edges/${id}`),
 				"Could not load the edge",
 			);
 		}),
 
 	create: authedProcedure
-		.input(z.custom<ApiEdge>())
+		.input(z.custom<Edge>())
 		.handler(async ({ context, input }) => {
 			const { token } = requireSession(context);
 
 			return upstream(
-				authedApi(token)<ApiEdge>("/api/edges", {
+				authedApi(token)<Edge>("/api/edges", {
 					method: "POST",
 					body: input,
 				}),
@@ -59,12 +49,12 @@ export const edgesRouter = {
 		}),
 
 	update: authedProcedure
-		.input(z.custom<ApiEdge>())
+		.input(z.custom<Edge>())
 		.handler(async ({ context, input }) => {
 			const { token } = requireSession(context);
 
 			return upstream(
-				authedApi(token)<ApiEdge>("/api/edges", {
+				authedApi(token)<Edge>("/api/edges", {
 					method: "PUT",
 					body: input,
 				}),
@@ -93,7 +83,7 @@ export const edgesRouter = {
 	}),
 
 	upload: authedProcedure
-		.input(z.custom<ApiEdge[]>())
+		.input(z.custom<Edge[]>())
 		.handler(async ({ context, input }) => {
 			const { token } = requireSession(context);
 

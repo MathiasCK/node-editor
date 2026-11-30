@@ -1,9 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
-import { register } from "~/api/auth";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader } from "~/components/ui/card";
 import {
@@ -23,6 +20,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { useRegisterUser } from "~/hooks/useUsers";
 import type { Role } from "~/lib/types";
 
 const formSchema = z
@@ -52,7 +50,7 @@ const formSchema = z
 	});
 
 const Register = () => {
-	const queryClient = useQueryClient();
+	const { mutate: registerUser } = useRegisterUser();
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
@@ -63,20 +61,8 @@ const Register = () => {
 		},
 	});
 
-	const handleSubmit = async (values: z.infer<typeof formSchema>) => {
-		const registered = await register(
-			values.username,
-			values.password,
-			values.role,
-		);
-
-		if (registered) {
-			toast.success(`User ${values.username} registered successfully`);
-			form.reset();
-			queryClient.invalidateQueries({
-				queryKey: ["users"],
-			});
-		}
+	const handleSubmit = (values: z.infer<typeof formSchema>) => {
+		registerUser(values, { onSuccess: () => form.reset() });
 	};
 
 	return (

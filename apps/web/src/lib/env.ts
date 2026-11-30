@@ -10,10 +10,6 @@ export const env = createEnv({
 	},
 	clientPrefix: "NEXT_PUBLIC_",
 	client: {
-		NEXT_PUBLIC_API_URL: z
-			.string()
-			.min(1)
-			.describe("Origin of @node-editor/api — the ASP.NET Core backend"),
 		NEXT_PUBLIC_SITE_URL: z
 			.string()
 			.url()
@@ -22,7 +18,6 @@ export const env = createEnv({
 	},
 	runtimeEnv: {
 		API_URL: process.env.API_URL,
-		NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
 		NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
 	},
 	emptyStringAsUndefined: true,

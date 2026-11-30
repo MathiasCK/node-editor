@@ -4,9 +4,9 @@ import { type FC, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import { deleteNode, updateNode } from "~/api/nodes";
 import { useDebounce, useSidebar, useStore } from "~/hooks";
 import { buttonVariants } from "~/lib/config";
+import { deleteNode, updateNode } from "~/lib/graph/nodes";
 import {
 	AspectType,
 	type CustomAttribute,

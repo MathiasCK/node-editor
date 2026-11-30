@@ -10,7 +10,7 @@ const RootLayout = async ({ children }: LayoutProps<"/">) => {
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body>
-				<Providers>
+				<Providers user={session?.user ?? null}>
 					<Navbar user={session?.user} />
 					{children}
 				</Providers>

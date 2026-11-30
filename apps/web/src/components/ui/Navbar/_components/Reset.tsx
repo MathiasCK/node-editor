@@ -1,7 +1,7 @@
 import { LucideMonitorX } from "lucide-react";
 import { toast } from "sonner";
-import { deleteEdges } from "~/api/edges";
-import { deleteNodes } from "~/api/nodes";
+import { deleteEdges } from "~/lib/graph/edges";
+import { deleteNodes } from "~/lib/graph/nodes";
 import {
 	AlertDialog,
 	AlertDialogAction,

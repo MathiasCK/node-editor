@@ -5,15 +5,16 @@ import { Controller, type SubmitHandler, useForm } from "react-hook-form";
 import type { Edge, Node } from "reactflow";
 import { toast } from "sonner";
 import { z } from "zod";
-import { uploadEdges } from "~/api/edges";
-import { uploadNodes } from "~/api/nodes";
 import {
 	Dialog,
 	DialogContent,
 	DialogHeader,
 	DialogTrigger,
 } from "~/components/ui/dialog";
-import { useSession, useStore } from "~/hooks";
+import { useStore } from "~/hooks";
+import { useSessionUser } from "~/hooks/useSessionUser";
+import { uploadEdges } from "~/lib/graph/edges";
+import { uploadNodes } from "~/lib/graph/nodes";
 import { generateNewNodeId } from "~/lib/utils";
 import { validateJsonFiles } from "~/lib/utils/validators";
 import { Button } from "../../button";
@@ -32,7 +33,7 @@ const filesSchema = z.object({
 });
 
 const UploadFileDialog = () => {
-	const { user } = useSession();
+	const user = useSessionUser();
 	const { nodes, edges } = useStore();
 	const [dialogOpen, setDialogOpen] = useState<boolean>(false);
 

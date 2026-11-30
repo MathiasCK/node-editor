@@ -1,7 +1,7 @@
 import type { FC } from "react";
-import { deleteEdge, updateEdge } from "~/api/edges";
 import { useSidebar, useStore } from "~/hooks";
 import { buttonVariants } from "~/lib/config";
+import { deleteEdge, updateEdge } from "~/lib/graph/edges";
 import { type CustomEdgeProps, EdgeType } from "~/lib/types";
 import { cn, displayNode, isBlock, isConnector } from "~/lib/utils";
 import { updateNodeConnectionData } from "~/lib/utils/nodes";

@@ -1,16 +1,9 @@
 import { tryCatch } from "@mckio/utils";
 import { RPCError } from "@mrpc/core";
+import type { Node } from "reactflow";
 import { z } from "zod";
 import { authedProcedure, requireSession } from "~/data";
 import { authedApi } from "~/lib/api";
-import type { NodeData, NodeType } from "~/lib/types";
-
-export interface ApiNode {
-	id: string;
-	position: { x: number; y: number };
-	type: NodeType;
-	data: NodeData;
-}
 
 const upstream = async <T>(call: Promise<T>, message: string) => {
 	const [data, error] = await tryCatch(call);
@@ -25,7 +18,7 @@ export const nodesRouter = {
 		const { token, user } = requireSession(context);
 
 		return upstream(
-			authedApi(token)<ApiNode[]>(`/api/nodes/${user.id}/all`),
+			authedApi(token)<Node[]>(`/api/nodes/${user.id}/all`),
 			"Could not load nodes",
 		);
 	}),
@@ -36,18 +29,18 @@ export const nodesRouter = {
 			const { token } = requireSession(context);
 
 			return upstream(
-				authedApi(token)<ApiNode>(`/api/nodes/${id}`),
+				authedApi(token)<Node>(`/api/nodes/${id}`),
 				"Could not load the node",
 			);
 		}),
 
 	create: authedProcedure
-		.input(z.custom<ApiNode>())
+		.input(z.custom<Node>())
 		.handler(async ({ context, input }) => {
 			const { token } = requireSession(context);
 
 			return upstream(
-				authedApi(token)<ApiNode>("/api/nodes", {
+				authedApi(token)<Node>("/api/nodes", {
 					method: "POST",
 					body: input,
 				}),
@@ -56,12 +49,12 @@ export const nodesRouter = {
 		}),
 
 	update: authedProcedure
-		.input(z.custom<ApiNode>())
+		.input(z.custom<Node>())
 		.handler(async ({ context, input }) => {
 			const { token } = requireSession(context);
 
 			return upstream(
-				authedApi(token)<ApiNode>("/api/nodes", {
+				authedApi(token)<Node>("/api/nodes", {
 					method: "PUT",
 					body: input,
 				}),
@@ -90,7 +83,7 @@ export const nodesRouter = {
 	}),
 
 	upload: authedProcedure
-		.input(z.custom<ApiNode[]>())
+		.input(z.custom<Node[]>())
 		.handler(async ({ context, input }) => {
 			const { token } = requireSession(context);
 

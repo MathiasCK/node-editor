@@ -1,7 +1,9 @@
 import type { Connection, Edge } from "reactflow";
 import { toast } from "sonner";
-import { createEdge } from "~/api/edges";
-import { useConnection, useSession, useStore } from "~/hooks";
+import { useConnection, useStore } from "~/hooks";
+import { sessionUserAtom } from "~/hooks/useSessionUser";
+import { createEdge } from "~/lib/graph/edges";
+import { store } from "~/lib/store";
 import { EdgeType, type NodeRelation } from "../types";
 import { isBlock, isConnector, isTerminal } from ".";
 import { handleNewNodeRelations } from "./nodes";
@@ -195,7 +197,7 @@ export const addEdge = async (
 ) => {
 	const { edges } = useStore.getState();
 	const { params } = useConnection.getState();
-	const { user } = useSession.getState();
+	const user = store.get(sessionUserAtom);
 
 	const currentDate = Date.now();
 	const id = edges.length.toString();

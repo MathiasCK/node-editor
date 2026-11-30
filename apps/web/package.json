@@ -4,7 +4,7 @@
 	"version": "0.0.0",
 	"type": "module",
 	"scripts": {
-		"dev": "next dev",
+		"dev": "NODE_TLS_REJECT_UNAUTHORIZED=0 next dev --experimental-https",
 		"build": "next build",
 		"start": "next start",
 		"typecheck": "tsc --noEmit"
@@ -63,7 +63,7 @@
 		"tailwindcss": "^3.4.1",
 		"typescript": "^5.2.2"
 	},
-	"description": "Next.js front end for Node Editor — a React Flow graph editor over the .NET API.",
+	"description": "Next.js front end for Node Editor \u2014 a React Flow graph editor over the .NET API.",
 	"imports": {
 		"#rpc": {
 			"types": "./src/data/rpc.client.ts",
