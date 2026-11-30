@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import {
+import ReactFlow, {
 	Background,
+	Controls,
 	type Edge,
 	type EdgeTypes,
+	MiniMap,
 	type Node,
 	type NodeTypes,
 } from "reactflow";
 
 import "reactflow/dist/style.css";
-import { useTheme } from "next-themes";
-import { ThemeProvider } from "styled-components";
 import { Skeleton } from "~/components/ui/skeleton";
 import { updateNode } from "~/features/graph/actions/nodes";
 import {
@@ -23,13 +23,6 @@ import {
 import { Block, Connector, Terminal } from "~/features/graph/components/nodes";
 import { SelectConnection } from "~/features/graph/components/select-connection";
 import { Sidebar } from "~/features/graph/components/sidebar";
-import {
-	ControlsStyled,
-	darkTheme,
-	lightTheme,
-	MiniMapStyled,
-	ReactFlowStyled,
-} from "~/features/graph/components/styled";
 import { useGraph } from "~/features/graph/hooks";
 import { onConnect } from "~/features/graph/utils/edges";
 
@@ -54,7 +47,6 @@ export const NodeGraph = ({ initialNodes, initialEdges }: NodeGraphProps) => {
 		[],
 	);
 
-	const { resolvedTheme } = useTheme();
 	const { nodes, setNodes, onNodesChange, edges, setEdges, onEdgesChange } =
 		useGraph();
 
@@ -64,24 +56,22 @@ export const NodeGraph = ({ initialNodes, initialEdges }: NodeGraphProps) => {
 	}, [initialNodes, initialEdges, setNodes, setEdges]);
 
 	return (
-		<ThemeProvider theme={resolvedTheme === "light" ? lightTheme : darkTheme}>
-			<ReactFlowStyled
-				nodes={nodes}
-				edges={edges}
-				onNodesChange={onNodesChange}
-				onEdgesChange={onEdgesChange}
-				onConnect={onConnect}
-				nodeTypes={nodeTypes as unknown as NodeTypes}
-				edgeTypes={edgeTypes as unknown as EdgeTypes}
-				onNodeDragStop={(_, node) => updateNode(node.id)}
-			>
-				<Sidebar />
-				<SelectConnection />
-				<ControlsStyled />
-				<MiniMapStyled />
-				<Background gap={12} size={1} />
-			</ReactFlowStyled>
-		</ThemeProvider>
+		<ReactFlow
+			nodes={nodes}
+			edges={edges}
+			onNodesChange={onNodesChange}
+			onEdgesChange={onEdgesChange}
+			onConnect={onConnect}
+			nodeTypes={nodeTypes as unknown as NodeTypes}
+			edgeTypes={edgeTypes as unknown as EdgeTypes}
+			onNodeDragStop={(_, node) => updateNode(node.id)}
+		>
+			<Sidebar />
+			<SelectConnection />
+			<Controls />
+			<MiniMap />
+			<Background gap={12} size={1} />
+		</ReactFlow>
 	);
 };
 

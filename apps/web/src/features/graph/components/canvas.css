@@ -1,0 +1,32 @@
+.react-flow__renderer {
+	background-color: var(--flow-bg);
+}
+
+.react-flow__minimap {
+	background-color: var(--flow-bg);
+
+	.react-flow__minimap-mask {
+		fill: var(--flow-minimap-mask);
+	}
+
+	.react-flow__minimap-node {
+		fill: var(--flow-node-bg);
+		stroke: none;
+	}
+}
+
+.react-flow__controls {
+	button {
+		background-color: var(--flow-controls-bg);
+		color: var(--flow-controls-color);
+		border-bottom: 1px solid var(--flow-controls-border);
+
+		&:hover {
+			background-color: var(--flow-controls-bg-hover);
+		}
+
+		path {
+			fill: currentColor;
+		}
+	}
+}
