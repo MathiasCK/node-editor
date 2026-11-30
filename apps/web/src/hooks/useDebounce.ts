@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-const useDebounce = (
+export const useDebounce = (
 	callback: (value: string) => void,
 	delay: number,
 ): ((value: string) => void) => {
@@ -16,5 +16,3 @@ const useDebounce = (
 		}, delay);
 	};
 };
-
-export default useDebounce;

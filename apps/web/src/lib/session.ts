@@ -1,5 +1,6 @@
 import { tryCatch } from "@mckio/utils";
 import { cookies } from "next/headers";
+import { z } from "zod";
 
 const SESSION_COOKIE = "node-editor-session";
 
@@ -18,24 +19,24 @@ export interface Session {
 	user: SessionUser;
 }
 
+const claimsSchema = z.object({
+	id: z.string().min(1),
+	username: z.string().min(1),
+	role: z.enum(["admin", "user"]).catch("user"),
+});
+
 const readClaims = async (token: string) => {
 	const payload = token.split(".")[1];
 
 	if (!payload) return null;
 
 	const [claims, error] = await tryCatch(() =>
-		JSON.parse(Buffer.from(payload, "base64url").toString()),
+		claimsSchema.parse(
+			JSON.parse(Buffer.from(payload, "base64url").toString()),
+		),
 	);
 
-	if (error || !claims?.id || !claims?.username) return null;
-
-	const user: SessionUser = {
-		id: claims.id,
-		username: claims.username,
-		role: claims.role === "admin" ? "admin" : "user",
-	};
-
-	return user;
+	return error ? null : claims;
 };
 
 export const getSession = async () => {

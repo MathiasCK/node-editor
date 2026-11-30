@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import { rpc } from "#rpc";
-import { UsersManager, UsersManagerSkeleton } from "~/components/users-manager";
+import {
+	UsersManager,
+	UsersManagerSkeleton,
+} from "~/features/users/components/users-manager";
 import { seo } from "~/lib/seo";
 
 export const generateDashboardPageMetadata = () =>

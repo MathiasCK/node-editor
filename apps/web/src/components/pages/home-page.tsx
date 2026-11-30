@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import { rpc } from "#rpc";
-import { NodeGraph, NodeGraphSkeleton } from "~/components/node-graph";
+import {
+	NodeGraph,
+	NodeGraphSkeleton,
+} from "~/features/graph/components/node-graph";
 import { seo } from "~/lib/seo";
 
 export const generateHomePageMetadata = () =>
