@@ -2,7 +2,7 @@
 	"name": "@node-editor/api",
 	"private": true,
 	"version": "1.0.0",
-	"description": "ASP.NET Core API for Node Editor 3900 — nodes, edges and JWT auth over EF Core + SQLite. A thin wrapper so Turbo can drive the dotnet CLI alongside the web app.",
+	"description": "ASP.NET Core API for Node Editor — nodes, edges and JWT auth over EF Core + SQLite. A thin wrapper so Turbo can drive the dotnet CLI alongside the web app.",
 	"keywords": [
 		"node-editor",
 		"api",

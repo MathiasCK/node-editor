@@ -1,7 +1,7 @@
 {
 	"name": "@node-editor",
 	"private": true,
-	"description": "Monorepo for Node Editor 3900 \u2014 the graph editor web app and the .NET API that persists it.",
+	"description": "Monorepo for Node Editor \u2014 the graph editor web app and the .NET API that persists it.",
 	"keywords": [
 		"node-editor",
 		"graph",
