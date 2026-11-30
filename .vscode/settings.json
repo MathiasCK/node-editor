@@ -1,7 +1,52 @@
 {
-	"[javascript]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode",
-		"editor.formatOnSave": true
+	"editor.formatOnSave": true,
+	"editor.codeActionsOnSave": {
+		"source.addMissingImports.ts": "explicit",
+		"source.removeUnusedImports": "explicit",
+		"source.fixAll.biome": "explicit"
 	},
-	"prettier.configPath": "./client/.prettierrc"
+	"[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
+	"[typescriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
+	"[javascript]": { "editor.defaultFormatter": "biomejs.biome" },
+	"[javascriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
+	"[json]": { "editor.defaultFormatter": "biomejs.biome" },
+	"[jsonc]": { "editor.defaultFormatter": "biomejs.biome" },
+	"[css]": { "editor.defaultFormatter": "biomejs.biome" },
+	"[csharp]": { "editor.defaultFormatter": "ms-dotnettools.csharp" },
+	"typescript.tsdk": "node_modules/typescript/lib",
+	"typescript.enablePromptUseWorkspaceTsdk": true,
+	"typescript.preferences.importModuleSpecifier": "non-relative",
+	"javascript.preferences.importModuleSpecifier": "non-relative",
+	"dotnet.defaultSolution": "apps/api/api.csproj",
+	"files.exclude": {
+		"**/bin": true,
+		"**/obj": true,
+		"**/.turbo": true
+	},
+	"search.exclude": {
+		"**/bun.lock": true,
+		"**/.next": true,
+		"**/dist": true
+	},
+	"files.watcherExclude": {
+		"**/bin/**": true,
+		"**/obj/**": true,
+		"**/.next/**": true,
+		"**/.turbo/**": true
+	},
+	"cssPeek.peekFromLanguages": [
+		"html",
+		"javascript",
+		"javascriptreact",
+		"typescript",
+		"typescriptreact"
+	],
+	"cssPeek.peekToExclude": [
+		"**/node_modules/**",
+		"**/.git/**",
+		"**/dist/**",
+		"**/.next/**",
+		"**/bin/**",
+		"**/obj/**"
+	]
 }
