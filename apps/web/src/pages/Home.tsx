@@ -1,87 +1,86 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from "react";
 
 import {
-  type Edge,
-  type Node,
-  Background,
-  EdgeTypes,
-  NodeTypes,
-} from 'reactflow';
-import { shallow } from 'zustand/shallow';
+	Background,
+	type Edge,
+	type EdgeTypes,
+	type Node,
+	type NodeTypes,
+} from "reactflow";
+import { shallow } from "zustand/shallow";
 
-import 'reactflow/dist/style.css';
-import { Block, Connector, Terminal } from '@/components/Nodes';
+import "reactflow/dist/style.css";
+import { ThemeProvider } from "styled-components";
+import { fetchEdges } from "@/api/edges";
+import { fetchNodes, updateNode } from "@/api/nodes";
 
-import { onConnect } from '@/lib/utils/edges';
-import { storeSelector, useStore, useTheme } from '@/hooks';
-
-import { Connected, Fulfilled, Part, Transfer } from '@/components/Edges';
+import { Connected, Fulfilled, Part, Transfer } from "@/components/Edges";
+import { Block, Connector, Terminal } from "@/components/Nodes";
+import { SelectConnection, Sidebar } from "@/components/ui";
 import {
-  ControlsStyled,
-  MiniMapStyled,
-  ReactFlowStyled,
-  darkTheme,
-  lightTheme,
-} from '@/components/ui/styled';
-import { ThemeProvider } from 'styled-components';
-import { Sidebar, SelectConnection } from '@/components/ui';
-import { fetchNodes, updateNode } from '@/api/nodes';
-import { fetchEdges } from '@/api/edges';
+	ControlsStyled,
+	darkTheme,
+	lightTheme,
+	MiniMapStyled,
+	ReactFlowStyled,
+} from "@/components/ui/styled";
+import { storeSelector, useStore, useTheme } from "@/hooks";
+import { onConnect } from "@/lib/utils/edges";
 
 const Home = () => {
-  const nodeTypes = useMemo(
-    () => ({
-      block: Block,
-      connector: Connector,
-      terminal: Terminal,
-    }),
-    []
-  );
+	const nodeTypes = useMemo(
+		() => ({
+			block: Block,
+			connector: Connector,
+			terminal: Terminal,
+		}),
+		[],
+	);
 
-  const edgeTypes = useMemo(
-    () => ({
-      part: Part,
-      connected: Connected,
-      fulfilled: Fulfilled,
-      transfer: Transfer,
-    }),
-    []
-  );
+	const edgeTypes = useMemo(
+		() => ({
+			part: Part,
+			connected: Connected,
+			fulfilled: Fulfilled,
+			transfer: Transfer,
+		}),
+		[],
+	);
 
-  const { theme } = useTheme();
+	const { theme } = useTheme();
 
-  const { nodes, setNodes, onNodesChange, edges, setEdges, onEdgesChange } =
-    useStore(storeSelector, shallow);
+	const { nodes, setNodes, onNodesChange, edges, setEdges, onEdgesChange } =
+		useStore(storeSelector, shallow);
 
-  useEffect(() => {
-    (async () => {
-      const edges = (await fetchEdges()) ?? [];
-      const nodes = (await fetchNodes()) ?? [];
-      setNodes(nodes as Node[]);
-      setEdges(edges as Edge[]);
-    })();
-  }, [setNodes, setEdges]);
+	useEffect(() => {
+		(async () => {
+			const edges = (await fetchEdges()) ?? [];
+			const nodes = (await fetchNodes()) ?? [];
+			setNodes(nodes as Node[]);
+			setEdges(edges as Edge[]);
+		})();
+	}, [setNodes, setEdges]);
 
-  return (
-    <ThemeProvider theme={theme === 'light' ? lightTheme : darkTheme}>
-      <ReactFlowStyled
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onConnect={onConnect}
-        nodeTypes={nodeTypes as unknown as NodeTypes}
-        edgeTypes={edgeTypes as unknown as EdgeTypes}
-        onNodeDragStop={(_, node) => updateNode(node.id)}
-      >
-        <Sidebar />
-        <SelectConnection />
-        <ControlsStyled />
-        <MiniMapStyled />
-        <Background gap={12} size={1} />
-      </ReactFlowStyled>
-    </ThemeProvider>
-  );
+	return (
+		<ThemeProvider theme={theme === "light" ? lightTheme : darkTheme}>
+			<ReactFlowStyled
+				nodes={nodes}
+				edges={edges}
+				onNodesChange={onNodesChange}
+				onEdgesChange={onEdgesChange}
+				onConnect={onConnect}
+				nodeTypes={nodeTypes as unknown as NodeTypes}
+				edgeTypes={edgeTypes as unknown as EdgeTypes}
+				onNodeDragStop={(_, node) => updateNode(node.id)}
+			>
+				<Sidebar />
+				<SelectConnection />
+				<ControlsStyled />
+				<MiniMapStyled />
+				<Background gap={12} size={1} />
+			</ReactFlowStyled>
+		</ThemeProvider>
+	);
 };
 
 export default Home;

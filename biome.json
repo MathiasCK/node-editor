@@ -7,7 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!**/wwwroot/**", "!**/bin/**", "!**/obj/**"]
+		"includes": ["**", "!**/apps/api", "!**/bin", "!**/obj"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -16,7 +16,7 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
+			"preset": "recommended",
 			"correctness": {
 				"noUnusedImports": "warn"
 			},

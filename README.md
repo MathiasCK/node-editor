@@ -1,12 +1,12 @@
 # Node Editor 🌟
 
-Welcome to Node Editor 🛠️, a robust and versatile tool for creating, updating, and managing nodes and their relationships. This application provides a dynamic environment 🌐 where users can not only create and modify nodes but also establish and adjust edges that define the connections between them. 
+Welcome to Node Editor 🛠️, a robust and versatile tool for creating, updating, and managing nodes and their relationships. This application provides a dynamic environment 🌐 where users can not only create and modify nodes but also establish and adjust edges that define the connections between them.
 
 Whether you're looking to visualize complex networks, design workflows, or map out systems, our Node Editor offers the flexibility and power 🔌 needed to translate your ideas into actionable diagrams.
 
 ## Introduction 🎬
 
-Node Editor is a web-based platform designed for creating, updating, and managing nodes and their interconnections. Built with React and Vite on the frontend and powered by a .NET backend with SQLite, this tool offers a user-friendly interface for complex data manipulation and visualization. 
+Node Editor is a web-based platform designed for creating, updating, and managing nodes and their interconnections. Built with React and Vite on the frontend and powered by a .NET backend with SQLite, this tool offers a user-friendly interface for complex data manipulation and visualization.
 
 Ideal for software developers, project managers, and system architects, it allows for detailed mapping of database schemas, designing workflows, and planning network configurations. It provides a secure, scalable solution for handling various project demands while ensuring data integrity with role-based authentication using JWT. Whether you're sketching out organizational structures or documenting system designs, this tool equips you with the tools to bring precision and clarity to your projects. 🛠️🔐
 
@@ -92,7 +92,6 @@ The server will be accessible at [http://localhost:5000](http://localhost:5000),
 ### Logging In 🔑
 
 - **Default Credentials**:
-
   - **Username**: `admin`
   - **Password**: `admin`
 
@@ -118,7 +117,7 @@ The backend relies on several .NET packages to handle various functionalities:
 - **Database Integration 🗄️**
   - **[Microsoft.EntityFrameworkCore](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/)** (v8.0.3) - For data access and modeling using SQL.
   - **[Microsoft.EntityFrameworkCore.Sqlite](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Sqlite/)** (v8.0.3) - Provides SQLite database support.
-  
+
 - **Design Support 🎨**
   - **[Microsoft.EntityFrameworkCore.Design](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Design/)** (v8.0.3) - Essential for using EF Core tools.
 
@@ -144,8 +143,3 @@ The frontend architecture is enhanced with modern tools and libraries categorize
   - **[Styled Components](https://styled-components.com/)** - For component-specific styling using CSS in JS.
   - **[Shadcn/UI](https://github.com/shadcn/ui)** - Reusable React UI components.
   - **[Lucide React](https://github.com/lucide-icons/lucide)** - React icons library for modern web apps.
-
-
-
-
-

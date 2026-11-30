@@ -1,22 +1,22 @@
-import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 type ThemeData = {
-  theme: 'light' | 'dark';
-  toggleTheme: (mode: 'light' | 'dark') => void;
+	theme: "light" | "dark";
+	toggleTheme: (mode: "light" | "dark") => void;
 };
 
 const useTheme = create<ThemeData>()(
-  persist(
-    set => ({
-      theme: 'dark',
-      toggleTheme: (theme: 'dark' | 'light') => set({ theme: theme }),
-    }),
-    {
-      name: 'theme-storage',
-      storage: createJSONStorage(() => localStorage),
-    }
-  )
+	persist(
+		(set) => ({
+			theme: "dark",
+			toggleTheme: (theme: "dark" | "light") => set({ theme: theme }),
+		}),
+		{
+			name: "theme-storage",
+			storage: createJSONStorage(() => localStorage),
+		},
+	),
 );
 
 export default useTheme;
