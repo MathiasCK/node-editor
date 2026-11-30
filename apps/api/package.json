@@ -2,7 +2,7 @@
 	"name": "@node-editor/api",
 	"private": true,
 	"version": "1.0.0",
-	"description": "ASP.NET Core API for Node Editor — nodes, edges and JWT auth over EF Core + SQLite. A thin wrapper so Turbo can drive the dotnet CLI alongside the web app.",
+	"description": "ASP.NET Core API for Node Editor \u2014 nodes, edges and JWT auth over EF Core + SQLite. A thin wrapper so Turbo can drive the dotnet CLI alongside the web app.",
 	"keywords": [
 		"node-editor",
 		"api",
@@ -15,10 +15,12 @@
 	"license": "MIT",
 	"scripts": {
 		"restore": "dotnet restore",
-		"dev": "dotnet watch run",
+		"dev": "dotnet watch run --launch-profile https",
 		"build": "dotnet build",
 		"start": "dotnet publish -c Release -o bin/publish && dotnet bin/publish/api.dll",
 		"test": "dotnet test",
-		"db:reset": "rm -f NodeDatabase.db NodeDatabase.db-shm NodeDatabase.db-wal"
+		"db:reset": "rm -f NodeDatabase.db NodeDatabase.db-shm NodeDatabase.db-wal",
+		"secrets:init": "dotnet user-secrets set \"JwtSettings:SecretKey\" \"$(openssl rand -base64 32)\"",
+		"certs:trust": "dotnet dev-certs https --trust"
 	}
 }
