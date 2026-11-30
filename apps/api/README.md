@@ -73,7 +73,7 @@ bun run --filter=@node-editor/api db:reset   # delete it; it reseeds on next sta
 
 | Command | What it does |
 | --- | --- |
-| `bun run dev` | `dotnet watch run` on the **https** profile — https://localhost:7017 and http://localhost:5000 |
+| `bun run dev` | `dotnet watch run` on the **https** profile — https://localhost:8081 and http://localhost:8080 |
 | `bun run build` · `bun run start` | Build · publish Release and run it |
 | `bun run test` | The xUnit suite |
 | `bun run restore` | `dotnet restore` |

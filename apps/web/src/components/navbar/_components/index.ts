@@ -1,3 +1,4 @@
+export { Account } from "./account";
 export { DownloadNodes } from "./download-nodes";
 export { Logout } from "./logout";
 export { ManageUsers } from "./manage-users";

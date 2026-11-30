@@ -13,28 +13,27 @@ export interface UsersManagerProps {
 }
 
 export const UsersManager = ({ users }: UsersManagerProps) => (
-	<Tabs
-		defaultValue="manage"
-		className="mt-14 flex w-screen flex-col items-center justify-start"
-	>
-		<TabsList className="grid w-[300px] grid-cols-3 bg-transparent">
-			<TabsTrigger value="manage">Manage users</TabsTrigger>
-			<Separator orientation="vertical" className="mx-auto" />
-			<TabsTrigger value="register">Register user</TabsTrigger>
-		</TabsList>
-		<TabsContent value="manage">
-			<div className="mt-4">
-				<DataTable columns={columns} data={users} />
-			</div>
-		</TabsContent>
-		<TabsContent value="register" className="h-full">
-			<Register />
-		</TabsContent>
-	</Tabs>
+	<main className="flex w-screen flex-col items-center justify-start pt-14">
+		<Tabs defaultValue="manage" className="flex flex-col items-center">
+			<TabsList className="grid w-[300px] grid-cols-3 bg-transparent">
+				<TabsTrigger value="manage">Manage users</TabsTrigger>
+				<Separator orientation="vertical" className="mx-auto" />
+				<TabsTrigger value="register">Register user</TabsTrigger>
+			</TabsList>
+			<TabsContent value="manage">
+				<div className="mt-4">
+					<DataTable columns={columns} data={users} />
+				</div>
+			</TabsContent>
+			<TabsContent value="register" className="h-full">
+				<Register />
+			</TabsContent>
+		</Tabs>
+	</main>
 );
 
 export const UsersManagerSkeleton = () => (
-	<div className="mt-14 flex w-screen flex-col items-center justify-start gap-4">
+	<div className="flex w-screen flex-col items-center justify-start gap-4 pt-14">
 		<Skeleton className="h-10 w-[300px]" />
 		<Skeleton className="h-64 w-[600px] max-w-[90vw]" />
 	</div>

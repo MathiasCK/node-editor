@@ -29,7 +29,7 @@ export interface CurrentEdgeProps {
 }
 
 export const CurrentEdge = ({ currentEdge }: CurrentEdgeProps) => {
-	const { openSidebar, closeSidebar } = useSidebar();
+	const { closeSidebar, updateCurrentEdge } = useSidebar();
 	const nodes = useNodes();
 
 	const sourceNode = nodes.find((node) => node.id === currentEdge.source);
@@ -47,11 +47,7 @@ export const CurrentEdge = ({ currentEdge }: CurrentEdgeProps) => {
 				newEdgeType,
 			);
 
-			currentEdge.type = newEdgeType;
-			closeSidebar();
-			setTimeout(() => {
-				openSidebar(currentEdge);
-			}, 300);
+			updateCurrentEdge({ type: newEdgeType });
 		}
 	};
 

@@ -90,7 +90,7 @@ Anything new must also be added to the `env` allowlist in [`turbo.json`](../../t
 | `bun run build` · `bun run start` | Production build · serve it                               |
 | `bun run typecheck`               | `tsc --noEmit`                                            |
 
-> Running `bun run start` against the local API needs `API_URL=http://localhost:5000`, since production mode won't accept the self-signed development certificate.
+> Running `bun run start` against the local API needs `API_URL=http://localhost:8080`, since production mode won't accept the self-signed development certificate.
 
 ## 🎨 Styling
 

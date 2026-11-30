@@ -119,6 +119,27 @@ export const authRouter = {
 			return { ok: true };
 		}),
 
+	updateOwnPassword: authedProcedure
+		.input(z.object({ password: z.string().min(2) }))
+		.handler(async ({ context, input: { password } }) => {
+			const { token } = requireSession(context);
+
+			const [, error] = await tryCatch(
+				authedApi(token)("/api/auth/me/password", {
+					method: "PUT",
+					body: { password },
+				}),
+			);
+
+			if (error) {
+				throw new RPCError("INTERNAL_SERVER_ERROR", {
+					message: "Could not update the password",
+				});
+			}
+
+			return { ok: true };
+		}),
+
 	updatePassword: adminProcedure
 		.input(z.object({ id: z.string().min(1), password: z.string().min(2) }))
 		.handler(async ({ context, input: { id, password } }) => {

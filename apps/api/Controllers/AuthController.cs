@@ -151,6 +151,47 @@ public class AuthController(DB db, ILogger<AuthController> logger, IConfiguratio
     }
   }
 
+  [HttpPut("me/password")]
+  [Authorize]
+  public async Task<IActionResult> ChangeOwnPassword(PasswordUpdateModel password)
+  {
+    try
+    {
+      var id = User.FindFirst("id")?.Value;
+
+      if (string.IsNullOrEmpty(id))
+      {
+        return Unauthorized();
+      }
+
+      var existingUser = await _db.Users.FirstOrDefaultAsync(u => u.Id == id);
+
+      if (existingUser == null)
+      {
+        return Unauthorized();
+      }
+
+      byte[] salt = PasswordHasher.GenerateSalt();
+
+      existingUser.Salt = Convert.ToBase64String(salt);
+      existingUser.Password = PasswordHasher.HashPassword(password.Password, salt);
+
+      await _db.SaveChangesAsync();
+
+      return Ok("Password changed successfully");
+    }
+    catch (DbUpdateException dbEx)
+    {
+      _logger.LogError("[AuthController]: Database fetch failed: {Error}", dbEx.Message);
+      return StatusCode(500, "Failed change password due to database error.");
+    }
+    catch (Exception e)
+    {
+      _logger.LogError("[AuthController]: Failed change password: {Error}", e.Message);
+      return StatusCode(500, "An unexpected error occurred.");
+    }
+  }
+
   [HttpPut("users/{id}/password")]
   [Authorize(Roles = "admin")]
   public async Task<IActionResult> ChangePassword(string id, PasswordUpdateModel password)

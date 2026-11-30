@@ -19,6 +19,7 @@ import type { SessionUser } from "~/lib/session";
 import { type AspectType, type NavItem, NodeType } from "~/lib/types";
 import { cn } from "~/lib/utils";
 import {
+	Account,
 	DownloadNodes,
 	Logout,
 	ManageUsers,
@@ -134,7 +135,7 @@ export const Navbar = ({ user }: NavbarProps) => {
 	const isLogin = pathname === "/login";
 
 	return (
-		<NavigationMenu className="fixed h-12 border-b bg-white dark:bg-navbar-dark">
+		<NavigationMenu className="fixed inset-x-0 top-0 z-30 h-12 border-b bg-white dark:bg-navbar-dark">
 			<div className="flex w-full items-center justify-between ">
 				<div className="flex items-center ">
 					<Link href="/" className="cursor-pointer">
@@ -180,6 +181,7 @@ export const Navbar = ({ user }: NavbarProps) => {
 				</div>
 				<div className="flex items-center justify-center">
 					{!isLogin && user?.role === "admin" && <ManageUsers />}
+					{!isLogin && <Account />}
 					{isGraph && nodes.length > 0 && (
 						<>
 							<Reset />

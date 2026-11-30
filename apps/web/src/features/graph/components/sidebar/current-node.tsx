@@ -63,7 +63,7 @@ export const CurrentNode = ({ currentNode }: CurrentNodeProps) => {
 			: currentNode?.data?.label,
 	);
 
-	const { closeSidebar, openSidebar } = useSidebar();
+	const { closeSidebar, updateCurrentNode } = useSidebar();
 	const nodes = useNodes();
 
 	const nodeRelations = getNodeRelations(currentNode);
@@ -86,11 +86,7 @@ export const CurrentNode = ({ currentNode }: CurrentNodeProps) => {
 		});
 
 		if (updated) {
-			currentNode.data.customAttributes = newAttributes;
-			closeSidebar();
-			setTimeout(() => {
-				openSidebar(currentNode);
-			}, 300);
+			updateCurrentNode({ customAttributes: newAttributes });
 			form.reset();
 		}
 	};
@@ -100,11 +96,7 @@ export const CurrentNode = ({ currentNode }: CurrentNodeProps) => {
 			aspect: newAspectType,
 		});
 		if (updated) {
-			currentNode.data.aspect = newAspectType;
-			closeSidebar();
-			setTimeout(() => {
-				openSidebar(currentNode);
-			}, 300);
+			updateCurrentNode({ aspect: newAspectType });
 		}
 	};
 
@@ -117,11 +109,7 @@ export const CurrentNode = ({ currentNode }: CurrentNodeProps) => {
 			customAttributes: newAttributes,
 		});
 		if (updated) {
-			currentNode.data.customAttributes = newAttributes;
-			closeSidebar();
-			setTimeout(() => {
-				openSidebar(currentNode);
-			}, 300);
+			updateCurrentNode({ customAttributes: newAttributes });
 		}
 	};
 
@@ -148,15 +136,6 @@ export const CurrentNode = ({ currentNode }: CurrentNodeProps) => {
 	});
 	const nodeName = watch("nodeName");
 
-	const focusNodeName = () => {
-		setTimeout(() => {
-			const input = document.querySelector(
-				'input[name="nodeName"]',
-			) as HTMLInputElement;
-			input?.focus();
-		}, 100);
-	};
-
 	const debouncedHandleChange = useDebounce(async (value: string) => {
 		if (value === "" || nodeName === value) return;
 		const nodeWithSameName = nodes.some(
@@ -171,12 +150,7 @@ export const CurrentNode = ({ currentNode }: CurrentNodeProps) => {
 			customName: value,
 		});
 		if (updated) {
-			currentNode.data.customName = value;
-			closeSidebar();
-			setTimeout(() => {
-				openSidebar(currentNode);
-				focusNodeName();
-			}, 300);
+			updateCurrentNode({ customName: value });
 		}
 	}, 1500);
 
