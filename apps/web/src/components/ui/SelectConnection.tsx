@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import { shallow } from "zustand/shallow";
-import { storeSelector, useConnection, useStore } from "@/hooks";
-import { buttonVariants } from "@/lib/config";
-import { EdgeType, type NodeRelation } from "@/lib/types";
-import { cn } from "@/lib/utils";
-import { addEdge } from "@/lib/utils/edges";
+import { storeSelector, useConnection, useStore } from "~/hooks";
+import { buttonVariants } from "~/lib/config";
+import { EdgeType, type NodeRelation } from "~/lib/types";
+import { cn } from "~/lib/utils";
+import { addEdge } from "~/lib/utils/edges";
 import { Button } from "./button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./dialog";
 

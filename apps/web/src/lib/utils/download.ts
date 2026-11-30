@@ -1,8 +1,8 @@
 import JSZip from "jszip";
 import type { Node } from "reactflow";
-import { useStore } from "@/hooks";
-import type { RelationKeys } from "@/lib/types";
-import { capitalizeFirstLetter } from "@/lib/utils";
+import { useStore } from "~/hooks";
+import type { RelationKeys } from "~/lib/types";
+import { capitalizeFirstLetter } from "~/lib/utils";
 
 export const downloadZipFile = async () => {
 	const zip = new JSZip();

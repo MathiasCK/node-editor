@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchAllUsers } from "@/api/auth";
-import Register from "@/components/ui/Register";
-import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { columns } from "@/components/ui/Users/Columns";
-import { DataTable } from "@/components/ui/Users/DataTable";
+import { fetchAllUsers } from "~/api/auth";
+import Register from "~/components/ui/Register";
+import { Separator } from "~/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
+import { columns } from "~/components/ui/Users/Columns";
+import { DataTable } from "~/components/ui/Users/DataTable";
 
 const Dashboard = () => {
 	const { data, error, isRefetching, refetch } = useQuery({

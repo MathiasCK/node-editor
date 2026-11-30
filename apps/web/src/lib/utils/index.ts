@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { type Node, Position } from "reactflow";
 import { twMerge } from "tailwind-merge";
 import { v4 as uuidv4 } from "uuid";
-import { useSidebar, useStore } from "@/hooks";
+import { useSidebar, useStore } from "~/hooks";
 import { type CustomNodeProps, RelationType } from "../types";
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));

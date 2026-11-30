@@ -1,6 +1,7 @@
 import toast from "react-hot-toast";
-import { useLoading, useSession } from "@/hooks";
-import type { Role, User, UserWithToken } from "@/lib/types";
+import { useLoading, useSession } from "~/hooks";
+import { env } from "~/lib/env";
+import type { Role, User, UserWithToken } from "~/lib/types";
 
 export const login = async (
 	username: string,
@@ -11,17 +12,14 @@ export const login = async (
 	try {
 		const { setUser, setToken } = useSession.getState();
 
-		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/auth/login`,
-			{
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({
-					username,
-					password,
-				}),
-			},
-		);
+		const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				username,
+				password,
+			}),
+		});
 
 		if (!response.ok) {
 			const errorBody = await response.text();
@@ -55,7 +53,7 @@ export const register = async (
 	startLoading();
 	try {
 		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/auth/register`,
+			`${env.NEXT_PUBLIC_API_URL}/api/auth/register`,
 			{
 				method: "POST",
 				headers: {
@@ -92,14 +90,11 @@ export const fetchAllUsers = async (): Promise<User[]> => {
 	const { startLoading, stopLoading } = useLoading.getState();
 	startLoading();
 	try {
-		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/auth/users`,
-			{
-				headers: {
-					Authorization: `Bearer ${token}`,
-				},
+		const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/api/auth/users`, {
+			headers: {
+				Authorization: `Bearer ${token}`,
 			},
-		);
+		});
 
 		if (!response.ok) {
 			const errorBody = await response.text();
@@ -125,7 +120,7 @@ export const deleteUser = async (id: string): Promise<boolean> => {
 	startLoading();
 	try {
 		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/auth/users/${id}`,
+			`${env.NEXT_PUBLIC_API_URL}/api/auth/users/${id}`,
 			{
 				method: "DELETE",
 				headers: {
@@ -159,7 +154,7 @@ export const updatePassword = async (id: string, newPassword: string) => {
 	startLoading();
 	try {
 		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/auth/users/${id}/password`,
+			`${env.NEXT_PUBLIC_API_URL}/api/auth/users/${id}/password`,
 			{
 				method: "PUT",
 				headers: {
@@ -195,7 +190,7 @@ export const updateUserRole = async (id: string, role: Role) => {
 	startLoading();
 	try {
 		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/auth/users/${id}/role`,
+			`${env.NEXT_PUBLIC_API_URL}/api/auth/users/${id}/role`,
 			{
 				method: "PUT",
 				headers: {

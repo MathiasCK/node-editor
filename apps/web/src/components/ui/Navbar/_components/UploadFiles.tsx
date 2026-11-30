@@ -5,17 +5,17 @@ import { Controller, type SubmitHandler, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import type { Edge, Node } from "reactflow";
 import { z } from "zod";
-import { uploadEdges } from "@/api/edges";
-import { uploadNodes } from "@/api/nodes";
+import { uploadEdges } from "~/api/edges";
+import { uploadNodes } from "~/api/nodes";
 import {
 	Dialog,
 	DialogContent,
 	DialogHeader,
 	DialogTrigger,
-} from "@/components/ui/dialog";
-import { useSession, useStore } from "@/hooks";
-import { generateNewNodeId } from "@/lib/utils";
-import { validateJsonFiles } from "@/lib/utils/validators";
+} from "~/components/ui/dialog";
+import { useSession, useStore } from "~/hooks";
+import { generateNewNodeId } from "~/lib/utils";
+import { validateJsonFiles } from "~/lib/utils/validators";
 import { Button } from "../../button";
 import {
 	Tooltip,

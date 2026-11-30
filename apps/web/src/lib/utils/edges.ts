@@ -1,7 +1,7 @@
 import toast from "react-hot-toast";
 import type { Connection, Edge } from "reactflow";
-import { createEdge } from "@/api/edges";
-import { useConnection, useSession, useStore } from "@/hooks";
+import { createEdge } from "~/api/edges";
+import { useConnection, useSession, useStore } from "~/hooks";
 import { EdgeType, type NodeRelation } from "../types";
 import { isBlock, isConnector, isTerminal } from ".";
 import { handleNewNodeRelations } from "./nodes";

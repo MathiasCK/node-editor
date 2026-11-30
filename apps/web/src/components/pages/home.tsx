@@ -11,21 +11,21 @@ import { shallow } from "zustand/shallow";
 
 import "reactflow/dist/style.css";
 import { ThemeProvider } from "styled-components";
-import { fetchEdges } from "@/api/edges";
-import { fetchNodes, updateNode } from "@/api/nodes";
+import { fetchEdges } from "~/api/edges";
+import { fetchNodes, updateNode } from "~/api/nodes";
 
-import { Connected, Fulfilled, Part, Transfer } from "@/components/Edges";
-import { Block, Connector, Terminal } from "@/components/Nodes";
-import { SelectConnection, Sidebar } from "@/components/ui";
+import { Connected, Fulfilled, Part, Transfer } from "~/components/Edges";
+import { Block, Connector, Terminal } from "~/components/Nodes";
+import { SelectConnection, Sidebar } from "~/components/ui";
 import {
 	ControlsStyled,
 	darkTheme,
 	lightTheme,
 	MiniMapStyled,
 	ReactFlowStyled,
-} from "@/components/ui/styled";
-import { storeSelector, useStore, useTheme } from "@/hooks";
-import { onConnect } from "@/lib/utils/edges";
+} from "~/components/ui/styled";
+import { storeSelector, useStore, useTheme } from "~/hooks";
+import { onConnect } from "~/lib/utils/edges";
 
 const Home = () => {
 	const nodeTypes = useMemo(

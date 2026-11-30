@@ -20,6 +20,16 @@
 		},
 		"test": {
 			"dependsOn": ["^build"]
+		},
+		"@node-editor/web#build": {
+			"dependsOn": ["^build"],
+			"outputs": [".next/**", "!.next/cache/**"],
+			"env": ["NEXT_PUBLIC_API_URL"]
+		},
+		"@node-editor/web#dev": {
+			"cache": false,
+			"persistent": true,
+			"env": ["NEXT_PUBLIC_API_URL"]
 		}
 	}
 }

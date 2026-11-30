@@ -1,5 +1,5 @@
 import { LogOut } from "lucide-react";
-import { useSession } from "@/hooks";
+import { useSession } from "~/hooks";
 import {
 	AlertDialog,
 	AlertDialogAction,

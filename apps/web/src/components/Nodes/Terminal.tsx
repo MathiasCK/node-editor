@@ -1,5 +1,5 @@
-import { useSidebar } from "@/hooks";
-import type { CustomNodeProps } from "@/lib/types";
+import { useSidebar } from "~/hooks";
+import type { CustomNodeProps } from "~/lib/types";
 import {
 	Tooltip,
 	TooltipContent,

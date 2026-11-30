@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { CustomEdgeProps, CustomNodeProps } from "@/lib/types";
+import type { CustomEdgeProps, CustomNodeProps } from "~/lib/types";
 
 export type Sidebar = {
 	open: boolean;

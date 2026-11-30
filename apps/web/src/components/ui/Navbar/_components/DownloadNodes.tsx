@@ -1,5 +1,5 @@
 import { DownloadCloud } from "lucide-react";
-import { downloadZipFile } from "@/lib/utils/download";
+import { downloadZipFile } from "~/lib/utils/download";
 
 import {
 	Tooltip,

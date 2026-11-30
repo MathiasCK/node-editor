@@ -1,14 +1,15 @@
 import toast from "react-hot-toast";
 import type { Edge } from "reactflow";
-import { useLoading, useSession, useStore } from "@/hooks";
-import type { EdgeType, EdgeWithEdgeId } from "@/lib/types";
-import { updateNodeRelations } from "@/lib/utils/nodes";
+import { useLoading, useSession, useStore } from "~/hooks";
+import { env } from "~/lib/env";
+import type { EdgeType, EdgeWithEdgeId } from "~/lib/types";
+import { updateNodeRelations } from "~/lib/utils/nodes";
 
 export const fetchEdges = async (): Promise<Edge[] | null> => {
 	const { logout, user, token } = useSession.getState();
 
 	const response = await fetch(
-		`${import.meta.env.VITE_API_URL}/api/edges/${user?.id}/all`,
+		`${env.NEXT_PUBLIC_API_URL}/api/edges/${user?.id}/all`,
 		{
 			headers: {
 				"Content-Type": "application/json",
@@ -42,7 +43,7 @@ export const createEdge = async (edge: Edge): Promise<Edge | null> => {
 	startLoading();
 
 	try {
-		const response = await fetch(`${import.meta.env.VITE_API_URL}/api/edges`, {
+		const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/api/edges`, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
@@ -91,7 +92,7 @@ export const uploadEdges = async (edgesToAdd: Edge[]): Promise<boolean> => {
 
 	try {
 		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/edges/upload`,
+			`${env.NEXT_PUBLIC_API_URL}/api/edges/upload`,
 			{
 				method: "POST",
 				headers: {
@@ -149,7 +150,7 @@ export const deleteEdge = async (
 	startLoading();
 	try {
 		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/edges/${edgeToDelete.id}`,
+			`${env.NEXT_PUBLIC_API_URL}/api/edges/${edgeToDelete.id}`,
 			{
 				method: "DELETE",
 				headers: {
@@ -209,7 +210,7 @@ export const updateEdge = async (
 	edgeToUpdate.data.updatedAt = Date.now();
 
 	try {
-		const response = await fetch(`${import.meta.env.VITE_API_URL}/api/edges`, {
+		const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/api/edges`, {
 			method: "PUT",
 			headers: {
 				"Content-Type": "application/json",
@@ -262,7 +263,7 @@ export const deleteEdges = async (): Promise<boolean> => {
 
 	try {
 		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/edges/${user?.id}/all`,
+			`${env.NEXT_PUBLIC_API_URL}/api/edges/${user?.id}/all`,
 			{
 				method: "DELETE",
 				headers: {

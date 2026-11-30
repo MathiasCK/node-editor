@@ -1,14 +1,15 @@
 import toast from "react-hot-toast";
 import { getConnectedEdges, type Node } from "reactflow";
-import { useLoading, useSession, useStore } from "@/hooks";
-import type { UpdateNode } from "@/lib/types";
+import { useLoading, useSession, useStore } from "~/hooks";
+import { env } from "~/lib/env";
+import type { UpdateNode } from "~/lib/types";
 import { deleteEdge } from "./edges";
 
 export const fetchNodes = async (): Promise<Node[] | null> => {
 	const { logout, user, token } = useSession.getState();
 
 	const response = await fetch(
-		`${import.meta.env.VITE_API_URL}/api/nodes/${user?.id}/all`,
+		`${env.NEXT_PUBLIC_API_URL}/api/nodes/${user?.id}/all`,
 		{
 			headers: {
 				Authorization: `Bearer ${token}`,
@@ -41,7 +42,7 @@ export const uploadNodes = async (nodesToAdd: Node[]): Promise<boolean> => {
 
 	try {
 		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/nodes/upload`,
+			`${env.NEXT_PUBLIC_API_URL}/api/nodes/upload`,
 			{
 				method: "POST",
 				headers: {
@@ -86,7 +87,7 @@ export const createNode = async (node: Node): Promise<Node | null> => {
 	startLoading();
 
 	try {
-		const response = await fetch(`${import.meta.env.VITE_API_URL}/api/nodes`, {
+		const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/api/nodes`, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
@@ -150,7 +151,7 @@ export const updateNode = async (
 	nodeToUpdate.data.updatedAt = Date.now();
 
 	try {
-		const response = await fetch(`${import.meta.env.VITE_API_URL}/api/nodes`, {
+		const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/api/nodes`, {
 			method: "PUT",
 			headers: {
 				"Content-Type": "application/json",
@@ -220,7 +221,7 @@ export const deleteNode = async (
 
 	try {
 		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/nodes/${nodeToDelete.id}`,
+			`${env.NEXT_PUBLIC_API_URL}/api/nodes/${nodeToDelete.id}`,
 			{
 				method: "DELETE",
 				headers: {
@@ -264,7 +265,7 @@ export const deleteNodes = async (): Promise<boolean> => {
 
 	try {
 		const response = await fetch(
-			`${import.meta.env.VITE_API_URL}/api/nodes/${user?.id}/all`,
+			`${env.NEXT_PUBLIC_API_URL}/api/nodes/${user?.id}/all`,
 			{
 				method: "DELETE",
 				headers: {

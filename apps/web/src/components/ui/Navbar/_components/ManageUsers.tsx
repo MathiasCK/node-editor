@@ -1,5 +1,5 @@
 import { Users } from "lucide-react";
-import { useSession } from "@/hooks";
+import { useSession } from "~/hooks";
 import {
 	Tooltip,
 	TooltipContent,

@@ -1,5 +1,7 @@
-/** @type {import('tailwindcss').Config} */
-module.exports = {
+import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
+
+export default {
 	darkMode: ["class"],
 	content: [
 		"./pages/**/*.{ts,tsx}",
@@ -7,29 +9,27 @@ module.exports = {
 		"./app/**/*.{ts,tsx}",
 		"./src/**/*.{ts,tsx}",
 	],
-	purge: {
-		safelist: [
-			"border-connected",
-			"text-connected",
-			"bg-connected",
-			"bg-function-light",
-			"bg-function-dark",
-			"bg-product-light",
-			"bg-product-dark",
-			"bg-location-light",
-			"bg-location-dark",
-			"bg-empty-light",
-			"bg-empty-dark",
-			"text-function-foreground-light",
-			"text-function-foreground-dark",
-			"text-product-foreground-light",
-			"text-empty-foreground-light",
-			"text-product-foreground-dark",
-			"text-location-foreground-light",
-			"text-location-foreground-dark",
-			"text-empty-foreground-dark",
-		],
-	},
+	safelist: [
+		"border-connected",
+		"text-connected",
+		"bg-connected",
+		"bg-function-light",
+		"bg-function-dark",
+		"bg-product-light",
+		"bg-product-dark",
+		"bg-location-light",
+		"bg-location-dark",
+		"bg-empty-light",
+		"bg-empty-dark",
+		"text-function-foreground-light",
+		"text-function-foreground-dark",
+		"text-product-foreground-light",
+		"text-empty-foreground-light",
+		"text-product-foreground-dark",
+		"text-location-foreground-light",
+		"text-location-foreground-dark",
+		"text-empty-foreground-dark",
+	],
 	prefix: "",
 	theme: {
 		container: {
@@ -123,5 +123,5 @@ module.exports = {
 			},
 		},
 	},
-	plugins: [require("tailwindcss-animate")],
-};
+	plugins: [animate],
+} satisfies Config;

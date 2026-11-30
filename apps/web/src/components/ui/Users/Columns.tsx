@@ -1,19 +1,20 @@
 /* eslint-disable react-refresh/only-export-components */
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown, MoreHorizontal } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { deleteUser, updatePassword, updateUserRole } from "@/api/auth";
+import { deleteUser, updatePassword, updateUserRole } from "~/api/auth";
 import {
 	Dialog,
 	DialogContent,
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-} from "@/components/ui/dialog";
+} from "~/components/ui/dialog";
 import {
 	Form,
 	FormControl,
@@ -21,10 +22,9 @@ import {
 	FormItem,
 	FormLabel,
 	FormMessage,
-} from "@/components/ui/form";
-import type { Role, User } from "@/lib/types";
-import { cn } from "@/lib/utils";
-import { queryClient } from "@/main";
+} from "~/components/ui/form";
+import type { Role, User } from "~/lib/types";
+import { cn } from "~/lib/utils";
 import { Button } from "../button";
 import {
 	DropdownMenu,
@@ -63,8 +63,49 @@ const formSchema = z
 		}
 	});
 
-const UserActions = ({ username, id }: { username: string; id: string }) => {
+export interface RoleCellProps {
+	role: string;
+	id: string;
+	username: string;
+}
+
+/**
+ * A column's `cell` is called as a plain function, not mounted as a component,
+ * so hooks can only live in a real component like this one.
+ */
+const RoleCell = ({ role, id, username }: RoleCellProps) => {
+	const queryClient = useQueryClient();
+
+	return (
+		<Select
+			disabled={username === "admin"}
+			value={role}
+			onValueChange={(e) => {
+				updateUserRole(id, e as Role);
+				queryClient.invalidateQueries({ queryKey: ["users"] });
+			}}
+		>
+			<SelectTrigger>
+				<SelectValue placeholder={role} />
+			</SelectTrigger>
+			<SelectContent>
+				<SelectGroup>
+					<SelectItem value="user">User</SelectItem>
+					<SelectItem value="admin">Admin</SelectItem>
+				</SelectGroup>
+			</SelectContent>
+		</Select>
+	);
+};
+
+export interface UserActionsProps {
+	username: string;
+	id: string;
+}
+
+const UserActions = ({ username, id }: UserActionsProps) => {
 	const [dialogOpen, setDialogOpen] = useState<boolean>(false);
+	const queryClient = useQueryClient();
 	return (
 		<Dialog
 			open={dialogOpen}
@@ -206,32 +247,13 @@ export const columns: ColumnDef<User>[] = [
 				</Button>
 			);
 		},
-		cell: ({ row, getValue }) => {
-			const role = getValue() as string;
-			const { id, username } = row.original;
-			return (
-				<Select
-					disabled={username === "admin"}
-					value={role}
-					onValueChange={(e) => {
-						updateUserRole(id, e as Role);
-						queryClient.invalidateQueries({
-							queryKey: ["users"],
-						});
-					}}
-				>
-					<SelectTrigger>
-						<SelectValue placeholder={role} />
-					</SelectTrigger>
-					<SelectContent>
-						<SelectGroup>
-							<SelectItem value="user">User</SelectItem>
-							<SelectItem value="admin">Admin</SelectItem>
-						</SelectGroup>
-					</SelectContent>
-				</Select>
-			);
-		},
+		cell: ({ row, getValue }) => (
+			<RoleCell
+				role={getValue() as string}
+				id={row.original.id}
+				username={row.original.username}
+			/>
+		),
 	},
 	{
 		id: "actions",

@@ -1,6 +1,6 @@
 import type { Connection, Edge } from "reactflow";
 import { create } from "zustand";
-import type { EdgeType } from "@/lib/types";
+import type { EdgeType } from "~/lib/types";
 
 type ConnectionState = {
 	dialogOpen: boolean;

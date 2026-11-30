@@ -1,7 +1,7 @@
 import { LucideMonitorX } from "lucide-react";
 import toast from "react-hot-toast";
-import { deleteEdges } from "@/api/edges";
-import { deleteNodes } from "@/api/nodes";
+import { deleteEdges } from "~/api/edges";
+import { deleteNodes } from "~/api/nodes";
 import {
 	AlertDialog,
 	AlertDialogAction,

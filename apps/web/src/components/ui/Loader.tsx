@@ -1,4 +1,4 @@
-import { useLoading } from "@/hooks";
+import { useLoading } from "~/hooks";
 
 const Loader = () => {
 	const { isLoading } = useLoading();

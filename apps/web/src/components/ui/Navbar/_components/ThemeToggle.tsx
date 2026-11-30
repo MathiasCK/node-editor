@@ -1,5 +1,5 @@
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "@/hooks";
+import { useTheme } from "~/hooks";
 import {
 	Tooltip,
 	TooltipContent,

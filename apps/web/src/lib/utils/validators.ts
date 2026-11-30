@@ -1,4 +1,4 @@
-import type { ValidUploadEdge, ValidUploadNode } from "@/lib/types";
+import type { ValidUploadEdge, ValidUploadNode } from "~/lib/types";
 
 export const validateJsonFiles = async (
 	files: File[],

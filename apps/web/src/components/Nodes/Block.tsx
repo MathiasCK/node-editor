@@ -1,6 +1,6 @@
-import { useSidebar } from "@/hooks";
-import type { CustomNodeProps } from "@/lib/types";
-import { capitalizeFirstLetter } from "@/lib/utils";
+import { useSidebar } from "~/hooks";
+import type { CustomNodeProps } from "~/lib/types";
+import { capitalizeFirstLetter } from "~/lib/utils";
 import Handles from "./Handles";
 
 const Block = (props: CustomNodeProps) => {

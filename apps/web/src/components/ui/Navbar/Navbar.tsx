@@ -7,11 +7,11 @@ import {
 	NavigationMenuLink,
 	NavigationMenuList,
 	NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
-import { storeSelector, useSession, useStore, useTheme } from "@/hooks";
-import { AppPage, type AspectType, type NavItem, NodeType } from "@/lib/types";
-import { cn } from "@/lib/utils";
-import { addNode } from "@/lib/utils/nodes";
+} from "~/components/ui/navigation-menu";
+import { storeSelector, useSession, useStore, useTheme } from "~/hooks";
+import { AppPage, type AspectType, type NavItem, NodeType } from "~/lib/types";
+import { cn } from "~/lib/utils";
+import { addNode } from "~/lib/utils/nodes";
 import {
 	DownloadNodes,
 	Logout,

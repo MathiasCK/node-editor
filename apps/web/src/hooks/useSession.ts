@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { AppPage, type User } from "@/lib/types";
+import { AppPage, type User } from "~/lib/types";
 
 type SessionState = {
 	token?: string;

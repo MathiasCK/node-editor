@@ -16,7 +16,7 @@ import {
 	DropdownMenuCheckboxItem,
 	DropdownMenuContent,
 	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "~/components/ui/dropdown-menu";
 import {
 	Table,
 	TableBody,
@@ -24,7 +24,7 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "@/components/ui/table";
+} from "~/components/ui/table";
 import { Button } from "../button";
 import { Input } from "../input";
 

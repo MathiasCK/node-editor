@@ -1,4 +1,4 @@
-import { useSidebar } from "@/hooks";
+import { useSidebar } from "~/hooks";
 import { Sheet } from "../sheet";
 import { CurrentEdge, CurrentNode } from ".";
 

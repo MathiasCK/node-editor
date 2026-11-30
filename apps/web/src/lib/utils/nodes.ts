@@ -1,8 +1,8 @@
 import toast from "react-hot-toast";
 import type { Edge, Node } from "reactflow";
 import { v4 as uuidv4 } from "uuid";
-import { createNode, updateNode } from "@/api/nodes";
-import { useSession, useStore } from "@/hooks";
+import { createNode, updateNode } from "~/api/nodes";
+import { useSession, useStore } from "~/hooks";
 import {
 	type AspectType,
 	type CustomNodeProps,

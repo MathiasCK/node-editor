@@ -4,22 +4,22 @@ import { type FC, useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { z } from "zod";
-import { deleteNode, updateNode } from "@/api/nodes";
-import { useDebounce, useSidebar, useStore } from "@/hooks";
-import { buttonVariants } from "@/lib/config";
+import { deleteNode, updateNode } from "~/api/nodes";
+import { useDebounce, useSidebar, useStore } from "~/hooks";
+import { buttonVariants } from "~/lib/config";
 import {
 	AspectType,
 	type CustomAttribute,
 	type CustomNodeProps,
 	type RelationType,
-} from "@/lib/types";
+} from "~/lib/types";
 import {
 	capitalizeFirstLetter,
 	cn,
 	displayNode,
 	getReadableRelation,
-} from "@/lib/utils";
-import { getNodeRelations } from "@/lib/utils/nodes";
+} from "~/lib/utils";
+import { getNodeRelations } from "~/lib/utils/nodes";
 import { Button } from "../button";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "../form";
 import { Input } from "../input";
