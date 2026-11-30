@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { toast } from "sonner";
-import { shallow } from "zustand/shallow";
-import { storeSelector, useConnection, useStore } from "~/hooks";
+import { useConnection, useNodes } from "~/hooks";
 import { buttonVariants } from "~/lib/config";
 import { EdgeType, type NodeRelation } from "~/lib/types";
 import { cn } from "~/lib/utils";
@@ -19,7 +18,7 @@ const SelectConnection = () => {
 		blockConnection,
 	} = useConnection();
 
-	const { nodes } = useStore(storeSelector, shallow);
+	const nodes = useNodes();
 
 	const createNewConnection = async () => {
 		const newNodeRelations: NodeRelation[] = [];

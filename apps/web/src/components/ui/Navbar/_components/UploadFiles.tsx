@@ -11,7 +11,7 @@ import {
 	DialogHeader,
 	DialogTrigger,
 } from "~/components/ui/dialog";
-import { useStore } from "~/hooks";
+import { useGraph } from "~/hooks";
 import { useSessionUser } from "~/hooks/useSessionUser";
 import { uploadEdges } from "~/lib/graph/edges";
 import { uploadNodes } from "~/lib/graph/nodes";
@@ -34,7 +34,7 @@ const filesSchema = z.object({
 
 const UploadFileDialog = () => {
 	const user = useSessionUser();
-	const { nodes, edges } = useStore();
+	const { nodes, edges } = useGraph();
 	const [dialogOpen, setDialogOpen] = useState<boolean>(false);
 
 	const {

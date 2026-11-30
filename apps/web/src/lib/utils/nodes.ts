@@ -1,7 +1,7 @@
 import type { Edge, Node } from "reactflow";
 import { toast } from "sonner";
 import { v4 as uuidv4 } from "uuid";
-import { useStore } from "~/hooks";
+import { getNodes } from "~/hooks";
 import { sessionUserAtom } from "~/hooks/useSessionUser";
 import { createNode, updateNode } from "~/lib/graph/nodes";
 import { store } from "~/lib/store";
@@ -19,7 +19,7 @@ import { isBlock, isTerminal } from ".";
 // Set properties for nodes. NodeRelation is an array of objects with nodeId, relation, and relations properties
 export const handleNewNodeRelations = (newNodeRelations: NodeRelation[]) => {
 	// Get nodes from app state
-	const { nodes } = useStore.getState();
+	const nodes = getNodes();
 
 	// Loop through each new node relation
 	for (const relation of newNodeRelations) {
@@ -53,7 +53,7 @@ export const handleNewNodeRelations = (newNodeRelations: NodeRelation[]) => {
 
 // This function triggers when a node is created
 export const addNode = async (aspect: AspectType, type: NodeType) => {
-	const { nodes } = useStore.getState();
+	const nodes = getNodes();
 	const user = store.get(sessionUserAtom);
 
 	// Label num is 0 or the highest node number even though nodes are deleted
@@ -101,7 +101,7 @@ export const updateNodeRelations = async (
 	currentEdge: Edge,
 	nodeIdToDelete?: string,
 ) => {
-	const { nodes } = useStore.getState();
+	const nodes = getNodes();
 
 	// Deleting a terminal -> terminal connection
 	if (isTerminal(currentEdge.source!) && isTerminal(currentEdge.target!)) {
@@ -328,7 +328,7 @@ export const updateNodeConnectionData = async (
 	oldConnection: EdgeType,
 	newConnection: EdgeType,
 ): Promise<boolean> => {
-	const { nodes } = useStore.getState();
+	const nodes = getNodes();
 	// Find source and target nodes from app state
 	const targetNode = nodes.find((node) => node.id === targetNodeId);
 	const sourceNode = nodes.find((node) => node.id === sourceNodeId);

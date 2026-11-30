@@ -1,7 +1,7 @@
 import { useLoading } from "~/hooks";
 
 const Loader = () => {
-	const { isLoading } = useLoading();
+	const isLoading = useLoading();
 
 	if (!isLoading) return null;
 

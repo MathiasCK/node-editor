@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
 import * as React from "react";
-import { shallow } from "zustand/shallow";
 import {
 	NavigationMenu,
 	NavigationMenuContent,
@@ -12,7 +12,7 @@ import {
 	NavigationMenuList,
 	NavigationMenuTrigger,
 } from "~/components/ui/navigation-menu";
-import { storeSelector, useStore, useTheme } from "~/hooks";
+import { useNodes } from "~/hooks";
 import type { SessionUser } from "~/lib/session";
 import { type AspectType, type NavItem, NodeType } from "~/lib/types";
 import { cn } from "~/lib/utils";
@@ -126,8 +126,8 @@ export interface NavbarProps {
 }
 
 const Navbar = ({ user }: NavbarProps) => {
-	const { nodes } = useStore(storeSelector, shallow);
-	const { theme } = useTheme();
+	const nodes = useNodes();
+	const { resolvedTheme } = useTheme();
 	const pathname = usePathname();
 	const isGraph = pathname === "/";
 	const isLogin = pathname === "/login";
@@ -137,7 +137,11 @@ const Navbar = ({ user }: NavbarProps) => {
 			<div className="flex w-full items-center justify-between ">
 				<div className="flex items-center ">
 					<Link href="/" className="cursor-pointer">
-						<img src={`/logo-${theme}.png`} alt="Logo" className="h-14 p-4" />
+						<img
+							src={`/logo-${resolvedTheme ?? "dark"}.png`}
+							alt="Logo"
+							className="h-14 p-4"
+						/>
 					</Link>
 					{isGraph && (
 						<NavigationMenuList>

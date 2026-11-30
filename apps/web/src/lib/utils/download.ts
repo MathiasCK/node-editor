@@ -1,6 +1,6 @@
 import JSZip from "jszip";
 import type { Node } from "reactflow";
-import { useStore } from "~/hooks";
+import { getEdges, getNodes } from "~/hooks";
 import type { RelationKeys } from "~/lib/types";
 import { capitalizeFirstLetter } from "~/lib/utils";
 
@@ -8,7 +8,8 @@ export const downloadZipFile = async () => {
 	const zip = new JSZip();
 
 	// Get nodes and edges from app state
-	const { nodes, edges } = useStore.getState();
+	const nodes = getNodes();
+	const edges = getEdges();
 	// Create relation string for relations.txt file
 	const relationsStr = mapNodeRelationsToString(nodes);
 

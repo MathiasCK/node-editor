@@ -1,18 +1,12 @@
-import { create } from "zustand";
+"use client";
 
-type LoadingState = {
-	isLoading: boolean;
-	startLoading: () => void;
-	stopLoading: () => void;
-};
+import { atom, useAtomValue } from "jotai";
+import { store } from "~/lib/store";
 
-const useLoading = create<LoadingState>()((set) => ({
-	isLoading: false,
-	startLoading: () =>
-		set({
-			isLoading: true,
-		}),
-	stopLoading: () => set({ isLoading: false }),
-}));
+const loadingAtom = atom(false);
 
-export default useLoading;
+export const startLoading = () => store.set(loadingAtom, true);
+
+export const stopLoading = () => store.set(loadingAtom, false);
+
+export const useLoading = () => useAtomValue(loadingAtom);

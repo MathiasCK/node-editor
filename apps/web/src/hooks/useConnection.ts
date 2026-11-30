@@ -1,31 +1,44 @@
+"use client";
+
+import { atom, useAtom } from "jotai";
 import type { Connection, Edge } from "reactflow";
-import { create } from "zustand";
+import { store } from "~/lib/store";
 import type { EdgeType } from "~/lib/types";
 
-type ConnectionState = {
-	dialogOpen: boolean;
-	openDialog: (blockConnection: boolean) => void;
-	blockConnection: boolean;
-	closeDialog: () => void;
-	edgeType: EdgeType | null;
-	setEdgeType: (edgeType: EdgeType | null) => void;
-	params: Edge | Connection | null;
-	setParams: (params: Edge | Connection | null) => void;
+const dialogOpenAtom = atom(false);
+
+const blockConnectionAtom = atom(false);
+
+const edgeTypeAtom = atom<EdgeType | null>(null);
+
+const paramsAtom = atom<Edge | Connection | null>(null);
+
+export const openConnectionDialog = (blockConnection: boolean) => {
+	store.set(blockConnectionAtom, blockConnection);
+	store.set(dialogOpenAtom, true);
 };
 
-const useConnection = create<ConnectionState>()((set) => ({
-	dialogOpen: false,
-	blockConnection: false,
-	params: null,
-	edgeType: null,
-	setEdgeType: (edgeType) => set({ edgeType }),
-	setParams: (params) => set({ params }),
-	openDialog: (blockConnection) =>
-		set({
-			blockConnection,
-			dialogOpen: true,
-		}),
-	closeDialog: () => set({ dialogOpen: false }),
-}));
+export const setConnectionParams = (params: Edge | Connection | null) =>
+	store.set(paramsAtom, params);
 
-export default useConnection;
+export const getConnectionEdgeType = () => store.get(edgeTypeAtom);
+
+export const getConnectionParams = () => store.get(paramsAtom);
+
+export const useConnection = () => {
+	const [dialogOpen, setDialogOpen] = useAtom(dialogOpenAtom);
+	const [blockConnection] = useAtom(blockConnectionAtom);
+	const [edgeType, setEdgeType] = useAtom(edgeTypeAtom);
+	const [params, setParams] = useAtom(paramsAtom);
+
+	return {
+		dialogOpen,
+		blockConnection,
+		edgeType,
+		params,
+		setEdgeType,
+		setParams,
+		openDialog: openConnectionDialog,
+		closeDialog: () => setDialogOpen(false),
+	};
+};

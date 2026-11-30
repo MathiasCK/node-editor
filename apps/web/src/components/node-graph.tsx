@@ -8,9 +8,9 @@ import {
 	type Node,
 	type NodeTypes,
 } from "reactflow";
-import { shallow } from "zustand/shallow";
 
 import "reactflow/dist/style.css";
+import { useTheme } from "next-themes";
 import { ThemeProvider } from "styled-components";
 import { Connected, Fulfilled, Part, Transfer } from "~/components/Edges";
 import { Block, Connector, Terminal } from "~/components/Nodes";
@@ -23,7 +23,7 @@ import {
 	MiniMapStyled,
 	ReactFlowStyled,
 } from "~/components/ui/styled";
-import { storeSelector, useStore, useTheme } from "~/hooks";
+import { useGraph } from "~/hooks";
 import { updateNode } from "~/lib/graph/nodes";
 import { onConnect } from "~/lib/utils/edges";
 
@@ -48,9 +48,9 @@ export const NodeGraph = ({ initialNodes, initialEdges }: NodeGraphProps) => {
 		[],
 	);
 
-	const { theme } = useTheme();
+	const { resolvedTheme } = useTheme();
 	const { nodes, setNodes, onNodesChange, edges, setEdges, onEdgesChange } =
-		useStore(storeSelector, shallow);
+		useGraph();
 
 	useEffect(() => {
 		setNodes(initialNodes);
@@ -58,7 +58,7 @@ export const NodeGraph = ({ initialNodes, initialEdges }: NodeGraphProps) => {
 	}, [initialNodes, initialEdges, setNodes, setEdges]);
 
 	return (
-		<ThemeProvider theme={theme === "light" ? lightTheme : darkTheme}>
+		<ThemeProvider theme={resolvedTheme === "light" ? lightTheme : darkTheme}>
 			<ReactFlowStyled
 				nodes={nodes}
 				edges={edges}

@@ -2,7 +2,7 @@ import { tryCatch } from "@mckio/utils";
 import type { Edge } from "reactflow";
 import { toast } from "sonner";
 import { rpc } from "#rpc";
-import { useLoading, useStore } from "~/hooks";
+import { getEdges, setEdges, startLoading, stopLoading } from "~/hooks";
 import { reportFailure } from "~/lib/graph/report";
 import type { EdgeType, EdgeWithEdgeId } from "~/lib/types";
 import { updateNodeRelations } from "~/lib/utils/nodes";
@@ -10,12 +10,11 @@ import { updateNodeRelations } from "~/lib/utils/nodes";
 const refreshEdges = async () => {
 	const [edges] = await tryCatch(rpc.edges.list());
 
-	if (edges) useStore.getState().setEdges(edges as Edge[]);
+	if (edges) setEdges(edges as Edge[]);
 };
 
 export const createEdge = async (edge: Edge) => {
-	const { edges, setEdges } = useStore.getState();
-	const { startLoading, stopLoading } = useLoading.getState();
+	const edges = getEdges();
 
 	startLoading();
 
@@ -41,7 +40,7 @@ export const updateEdge = async (
 	edgeToUpdateId: string,
 	newConnection: EdgeType,
 ) => {
-	const { edges, setEdges } = useStore.getState();
+	const edges = getEdges();
 	const edgeToUpdate = edges.find((edge) => edge.id === edgeToUpdateId);
 
 	if (!edgeToUpdate) {
@@ -49,8 +48,6 @@ export const updateEdge = async (
 
 		return null;
 	}
-
-	const { startLoading, stopLoading } = useLoading.getState();
 
 	startLoading();
 
@@ -79,7 +76,7 @@ export const deleteEdge = async (
 	edgeIdToDelete: string,
 	nodeToDeleteId?: string,
 ) => {
-	const { edges } = useStore.getState();
+	const edges = getEdges();
 	const edgeToDelete = edges.find(
 		(edge) => edge.id === edgeIdToDelete,
 	) as EdgeWithEdgeId;
@@ -89,8 +86,6 @@ export const deleteEdge = async (
 
 		return null;
 	}
-
-	const { startLoading, stopLoading } = useLoading.getState();
 
 	startLoading();
 
@@ -112,9 +107,6 @@ export const deleteEdge = async (
 };
 
 export const deleteEdges = async () => {
-	const { setEdges } = useStore.getState();
-	const { startLoading, stopLoading } = useLoading.getState();
-
 	startLoading();
 
 	const [, error] = await tryCatch(rpc.edges.removeAll());
@@ -133,8 +125,6 @@ export const deleteEdges = async () => {
 };
 
 export const uploadEdges = async (edgesToAdd: Edge[]) => {
-	const { startLoading, stopLoading } = useLoading.getState();
-
 	startLoading();
 
 	const [, error] = await tryCatch(rpc.edges.upload(edgesToAdd));

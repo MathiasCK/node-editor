@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { useSidebar, useStore } from "~/hooks";
+import { useNodes, useSidebar } from "~/hooks";
 import { buttonVariants } from "~/lib/config";
 import { deleteEdge, updateEdge } from "~/lib/graph/edges";
 import { type CustomEdgeProps, EdgeType } from "~/lib/types";
@@ -30,7 +30,7 @@ interface Props {
 
 const CurrentEdge: FC<Props> = ({ currentEdge }) => {
 	const { openSidebar, closeSidebar } = useSidebar();
-	const { nodes } = useStore();
+	const nodes = useNodes();
 
 	const sourceNode = nodes.find((node) => node.id === currentEdge.source);
 	const targetNode = nodes.find((node) => node.id === currentEdge.target);

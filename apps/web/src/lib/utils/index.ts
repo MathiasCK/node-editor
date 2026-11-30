@@ -3,7 +3,7 @@ import { type Node, Position } from "reactflow";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 import { v4 as uuidv4 } from "uuid";
-import { useSidebar, useStore } from "~/hooks";
+import { closeSidebar, getNodes, openSidebar } from "~/hooks";
 import { type CustomNodeProps, RelationType } from "../types";
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -59,8 +59,8 @@ export const generateNewNodeId = (currentId: string): string => {
 
 // Triggered when node is clicked in canvas & opens sidebar
 export const displayNode = (nodeId: string) => {
-	const { nodes } = useStore.getState();
-	const { openSidebar, closeSidebar } = useSidebar.getState();
+	const nodes = getNodes();
+
 	const node = nodes.find((n) => n.id === nodeId);
 
 	if (!node) {

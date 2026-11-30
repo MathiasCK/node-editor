@@ -1,59 +1,43 @@
-import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+"use client";
+
+import { atom, useAtom } from "jotai";
+import { store } from "~/lib/store";
 import type { CustomEdgeProps, CustomNodeProps } from "~/lib/types";
 
-export type Sidebar = {
+export interface Sidebar {
 	open: boolean;
 	currentNode?: CustomNodeProps;
 	currentEdge?: CustomEdgeProps;
-};
+}
 
-type SidebarState = {
-	sidebar: Sidebar;
-	openSidebar: (data: CustomNodeProps | CustomEdgeProps) => void;
-	closeSidebar: () => void;
-};
+const sidebarAtom = atom<Sidebar>({ open: false });
 
 const isEdgeProps = (
 	data: CustomNodeProps | CustomEdgeProps,
 ): data is CustomEdgeProps =>
 	"sourceHandleId" in data && "targetHandleId" in data;
 
-const useSidebar = create<SidebarState>()(
-	persist(
-		(set) => ({
-			sidebar: {
-				open: false,
-			},
-			openSidebar: (data) => {
-				if (isEdgeProps(data)) {
-					set({
-						sidebar: {
-							open: true,
-							currentEdge: data,
-						},
-					});
-				} else {
-					set({
-						sidebar: {
-							open: true,
-							currentNode: data,
-						},
-					});
-				}
-			},
-			closeSidebar: () =>
-				set({
-					sidebar: {
-						open: false,
-					},
-				}),
-		}),
-		{
-			name: "sidebar-storage",
-			storage: createJSONStorage(() => localStorage),
-		},
-	),
-);
+export const openSidebar = (data: CustomNodeProps | CustomEdgeProps) =>
+	store.set(
+		sidebarAtom,
+		isEdgeProps(data)
+			? { open: true, currentEdge: data }
+			: { open: true, currentNode: data },
+	);
 
-export default useSidebar;
+export const closeSidebar = () => store.set(sidebarAtom, { open: false });
+
+export const useSidebar = () => {
+	const [sidebar, setSidebar] = useAtom(sidebarAtom);
+
+	return {
+		sidebar,
+		openSidebar: (data: CustomNodeProps | CustomEdgeProps) =>
+			setSidebar(
+				isEdgeProps(data)
+					? { open: true, currentEdge: data }
+					: { open: true, currentNode: data },
+			),
+		closeSidebar: () => setSidebar({ open: false }),
+	};
+};

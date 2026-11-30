@@ -2,7 +2,13 @@ import { tryCatch } from "@mckio/utils";
 import { getConnectedEdges, type Node } from "reactflow";
 import { toast } from "sonner";
 import { rpc } from "#rpc";
-import { useLoading, useStore } from "~/hooks";
+import {
+	getEdges,
+	getNodes,
+	setNodes,
+	startLoading,
+	stopLoading,
+} from "~/hooks";
 import { deleteEdge } from "~/lib/graph/edges";
 import { reportFailure } from "~/lib/graph/report";
 import type { UpdateNode } from "~/lib/types";
@@ -10,12 +16,11 @@ import type { UpdateNode } from "~/lib/types";
 const refreshNodes = async () => {
 	const [nodes] = await tryCatch(rpc.nodes.list());
 
-	if (nodes) useStore.getState().setNodes(nodes as Node[]);
+	if (nodes) setNodes(nodes as Node[]);
 };
 
 export const createNode = async (node: Node) => {
-	const { nodes, setNodes } = useStore.getState();
-	const { startLoading, stopLoading } = useLoading.getState();
+	const nodes = getNodes();
 
 	startLoading();
 
@@ -39,7 +44,7 @@ export const updateNode = async (
 	nodeToUpdateId: string,
 	newNodeData?: UpdateNode,
 ) => {
-	const { nodes, setNodes } = useStore.getState();
+	const nodes = getNodes();
 	const nodeToUpdate = nodes.find((node) => node.id === nodeToUpdateId);
 
 	if (!nodeToUpdate) {
@@ -47,8 +52,6 @@ export const updateNode = async (
 
 		return null;
 	}
-
-	const { startLoading, stopLoading } = useLoading.getState();
 
 	if (newNodeData) {
 		startLoading();
@@ -77,7 +80,8 @@ export const updateNode = async (
 };
 
 export const deleteNode = async (nodeToDeleteId: string) => {
-	const { nodes, edges } = useStore.getState();
+	const nodes = getNodes();
+	const edges = getEdges();
 	const nodeToDelete = nodes.find((node) => node.id === nodeToDeleteId);
 
 	if (!nodeToDelete?.id) {
@@ -85,8 +89,6 @@ export const deleteNode = async (nodeToDeleteId: string) => {
 
 		return null;
 	}
-
-	const { startLoading, stopLoading } = useLoading.getState();
 
 	startLoading();
 
@@ -111,9 +113,6 @@ export const deleteNode = async (nodeToDeleteId: string) => {
 };
 
 export const deleteNodes = async () => {
-	const { setNodes } = useStore.getState();
-	const { startLoading, stopLoading } = useLoading.getState();
-
 	startLoading();
 
 	const [, error] = await tryCatch(rpc.nodes.removeAll());
@@ -132,8 +131,6 @@ export const deleteNodes = async () => {
 };
 
 export const uploadNodes = async (nodesToAdd: Node[]) => {
-	const { startLoading, stopLoading } = useLoading.getState();
-
 	startLoading();
 
 	const [, error] = await tryCatch(rpc.nodes.upload(nodesToAdd));

@@ -4,7 +4,7 @@ import { type FC, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import { useDebounce, useSidebar, useStore } from "~/hooks";
+import { useDebounce, useNodes, useSidebar } from "~/hooks";
 import { buttonVariants } from "~/lib/config";
 import { deleteNode, updateNode } from "~/lib/graph/nodes";
 import {
@@ -57,7 +57,7 @@ const CurrentNode: FC<Props> = ({ currentNode }) => {
 	);
 
 	const { closeSidebar, openSidebar } = useSidebar();
-	const { nodes } = useStore();
+	const nodes = useNodes();
 
 	const nodeRelations = getNodeRelations(currentNode);
 	const hasNodeRelations = nodeRelations.some(
