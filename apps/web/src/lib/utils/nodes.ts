@@ -13,7 +13,7 @@ import {
 	type NodeType,
 	type RelationKeys,
 	type RelationKeysWithChildren,
-} from "../types";
+} from "~/lib/types";
 import { isBlock, isTerminal } from ".";
 
 // Set properties for nodes. NodeRelation is an array of objects with nodeId, relation, and relations properties

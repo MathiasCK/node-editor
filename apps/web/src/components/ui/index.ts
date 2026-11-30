@@ -1,4 +1,4 @@
-export { default as Loader } from "./Loader";
-export { default as Navbar } from "./Navbar/Navbar";
-export { default as SelectConnection } from "./SelectConnection";
-export * from "./Sidebar";
+export { default as Loader } from "./loader";
+export { default as Navbar } from "./navbar/navbar";
+export { default as SelectConnection } from "./select-connection";
+export * from "./sidebar";

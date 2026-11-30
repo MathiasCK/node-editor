@@ -10,7 +10,7 @@ import {
 import { sessionUserAtom } from "~/hooks/useSessionUser";
 import { createEdge } from "~/lib/graph/edges";
 import { store } from "~/lib/store";
-import { EdgeType, type NodeRelation } from "../types";
+import { EdgeType, type NodeRelation } from "~/lib/types";
 import { isBlock, isConnector, isTerminal } from ".";
 import { handleNewNodeRelations } from "./nodes";
 

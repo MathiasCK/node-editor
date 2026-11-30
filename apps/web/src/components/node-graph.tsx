@@ -12,8 +12,8 @@ import {
 import "reactflow/dist/style.css";
 import { useTheme } from "next-themes";
 import { ThemeProvider } from "styled-components";
-import { Connected, Fulfilled, Part, Transfer } from "~/components/Edges";
-import { Block, Connector, Terminal } from "~/components/Nodes";
+import { Connected, Fulfilled, Part, Transfer } from "~/components/edges";
+import { Block, Connector, Terminal } from "~/components/nodes";
 import { SelectConnection, Sidebar } from "~/components/ui";
 import { Skeleton } from "~/components/ui/skeleton";
 import {

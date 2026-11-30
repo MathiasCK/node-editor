@@ -1,7 +1,5 @@
 import { LucideMonitorX } from "lucide-react";
 import { toast } from "sonner";
-import { deleteEdges } from "~/lib/graph/edges";
-import { deleteNodes } from "~/lib/graph/nodes";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -12,13 +10,15 @@ import {
 	AlertDialogHeader,
 	AlertDialogTitle,
 	AlertDialogTrigger,
-} from "../../alert-dialog";
+} from "~/components/ui/alert-dialog";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
-} from "../../tooltip";
+} from "~/components/ui/tooltip";
+import { deleteEdges } from "~/lib/graph/edges";
+import { deleteNodes } from "~/lib/graph/nodes";
 
 const ResetConfirm = () => {
 	const reset = async () => {

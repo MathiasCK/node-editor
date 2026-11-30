@@ -1,5 +1,5 @@
+import { Sheet } from "~/components/ui/sheet";
 import { useSidebar } from "~/hooks";
-import { Sheet } from "../sheet";
 import { CurrentEdge, CurrentNode } from ".";
 
 const Sidebar = () => {

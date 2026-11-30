@@ -6,6 +6,7 @@ import { ArrowUpDown, MoreHorizontal } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { Button } from "~/components/ui/button";
 import {
 	Dialog,
 	DialogContent,
@@ -14,6 +15,12 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "~/components/ui/dropdown-menu";
+import {
 	Form,
 	FormControl,
 	FormField,
@@ -21,21 +28,7 @@ import {
 	FormLabel,
 	FormMessage,
 } from "~/components/ui/form";
-import {
-	useDeleteUser,
-	useUpdatePassword,
-	useUpdateUserRole,
-} from "~/hooks/useUsers";
-import type { Role, User } from "~/lib/types";
-import { cn } from "~/lib/utils";
-import { Button } from "../button";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from "../dropdown-menu";
-import { Input } from "../input";
+import { Input } from "~/components/ui/input";
 import {
 	Select,
 	SelectContent,
@@ -43,7 +36,14 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "../select";
+} from "~/components/ui/select";
+import {
+	useDeleteUser,
+	useUpdatePassword,
+	useUpdateUserRole,
+} from "~/hooks/useUsers";
+import type { Role, User } from "~/lib/types";
+import { cn } from "~/lib/utils";
 
 const formSchema = z
 	.object({

@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 import { v4 as uuidv4 } from "uuid";
 import { closeSidebar, getNodes, openSidebar } from "~/hooks";
-import { type CustomNodeProps, RelationType } from "../types";
+import { type CustomNodeProps, RelationType } from "~/lib/types";
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 

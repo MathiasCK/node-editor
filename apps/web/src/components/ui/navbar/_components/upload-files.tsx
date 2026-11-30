@@ -5,25 +5,25 @@ import { Controller, type SubmitHandler, useForm } from "react-hook-form";
 import type { Edge, Node } from "reactflow";
 import { toast } from "sonner";
 import { z } from "zod";
+import { Button } from "~/components/ui/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogHeader,
 	DialogTrigger,
 } from "~/components/ui/dialog";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipProvider,
+	TooltipTrigger,
+} from "~/components/ui/tooltip";
 import { useGraph } from "~/hooks";
 import { useSessionUser } from "~/hooks/useSessionUser";
 import { uploadEdges } from "~/lib/graph/edges";
 import { uploadNodes } from "~/lib/graph/nodes";
 import { generateNewNodeId } from "~/lib/utils";
 import { validateJsonFiles } from "~/lib/utils/validators";
-import { Button } from "../../button";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipProvider,
-	TooltipTrigger,
-} from "../../tooltip";
 
 const filesSchema = z.object({
 	files: z

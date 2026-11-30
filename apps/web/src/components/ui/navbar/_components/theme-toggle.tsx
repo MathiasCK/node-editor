@@ -5,7 +5,7 @@ import {
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
-} from "../../tooltip";
+} from "~/components/ui/tooltip";
 
 const ThemeToggle = () => {
 	const { setTheme } = useTheme();

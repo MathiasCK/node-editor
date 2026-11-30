@@ -4,6 +4,31 @@ import { type FC, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import { Button } from "~/components/ui/button";
+import {
+	Form,
+	FormControl,
+	FormField,
+	FormItem,
+	FormMessage,
+} from "~/components/ui/form";
+import { Input } from "~/components/ui/input";
+import { ScrollArea } from "~/components/ui/scroll-area";
+import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "~/components/ui/select";
+import {
+	SheetContent,
+	SheetDescription,
+	SheetFooter,
+	SheetHeader,
+	SheetTitle,
+} from "~/components/ui/sheet";
 import { useDebounce, useNodes, useSidebar } from "~/hooks";
 import { buttonVariants } from "~/lib/config";
 import { deleteNode, updateNode } from "~/lib/graph/nodes";
@@ -20,25 +45,6 @@ import {
 	getReadableRelation,
 } from "~/lib/utils";
 import { getNodeRelations } from "~/lib/utils/nodes";
-import { Button } from "../button";
-import { Form, FormControl, FormField, FormItem, FormMessage } from "../form";
-import { Input } from "../input";
-import { ScrollArea } from "../scroll-area";
-import {
-	Select,
-	SelectContent,
-	SelectGroup,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "../select";
-import {
-	SheetContent,
-	SheetDescription,
-	SheetFooter,
-	SheetHeader,
-	SheetTitle,
-} from "../sheet";
 
 interface Props {
 	currentNode: CustomNodeProps;

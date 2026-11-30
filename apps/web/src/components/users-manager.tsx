@@ -1,11 +1,11 @@
 "use client";
 
-import Register from "~/components/ui/Register";
+import Register from "~/components/ui/register";
 import { Separator } from "~/components/ui/separator";
 import { Skeleton } from "~/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
-import { columns } from "~/components/ui/Users/Columns";
-import { DataTable } from "~/components/ui/Users/DataTable";
+import { columns } from "~/components/ui/users/columns";
+import { DataTable } from "~/components/ui/users/data-table";
 import type { SessionUser } from "~/lib/session";
 
 export interface UsersManagerProps {

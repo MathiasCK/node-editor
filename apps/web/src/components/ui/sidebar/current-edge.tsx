@@ -1,13 +1,7 @@
 import type { FC } from "react";
-import { useNodes, useSidebar } from "~/hooks";
-import { buttonVariants } from "~/lib/config";
-import { deleteEdge, updateEdge } from "~/lib/graph/edges";
-import { type CustomEdgeProps, EdgeType } from "~/lib/types";
-import { cn, displayNode, isBlock, isConnector } from "~/lib/utils";
-import { updateNodeConnectionData } from "~/lib/utils/nodes";
-import { Button } from "../button";
-import { Input } from "../input";
-import { ScrollArea } from "../scroll-area";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
+import { ScrollArea } from "~/components/ui/scroll-area";
 import {
 	Select,
 	SelectContent,
@@ -15,14 +9,20 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "../select";
+} from "~/components/ui/select";
 import {
 	SheetContent,
 	SheetDescription,
 	SheetFooter,
 	SheetHeader,
 	SheetTitle,
-} from "../sheet";
+} from "~/components/ui/sheet";
+import { useNodes, useSidebar } from "~/hooks";
+import { buttonVariants } from "~/lib/config";
+import { deleteEdge, updateEdge } from "~/lib/graph/edges";
+import { type CustomEdgeProps, EdgeType } from "~/lib/types";
+import { cn, displayNode, isBlock, isConnector } from "~/lib/utils";
+import { updateNodeConnectionData } from "~/lib/utils/nodes";
 
 interface Props {
 	currentEdge: CustomEdgeProps;

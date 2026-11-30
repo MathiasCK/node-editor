@@ -1,7 +1,7 @@
 import "~/app/globals.css";
 import { Toaster } from "sonner";
 import { Providers } from "~/app/providers";
-import Navbar from "~/components/ui/Navbar/Navbar";
+import Navbar from "~/components/ui/navbar/navbar";
 import { getSession } from "~/lib/session";
 
 const RootLayout = async ({ children }: LayoutProps<"/">) => {

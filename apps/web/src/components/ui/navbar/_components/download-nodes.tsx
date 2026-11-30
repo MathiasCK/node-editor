@@ -1,12 +1,11 @@
 import { DownloadCloud } from "lucide-react";
-import { downloadZipFile } from "~/lib/utils/download";
-
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
-} from "../../tooltip";
+} from "~/components/ui/tooltip";
+import { downloadZipFile } from "~/lib/utils/download";
 
 const DownloadNodes = () => {
 	return (

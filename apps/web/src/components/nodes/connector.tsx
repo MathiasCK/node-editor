@@ -1,14 +1,14 @@
-import { useSidebar } from "~/hooks";
-import type { CustomNodeProps } from "~/lib/types";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
-} from "../ui/tooltip";
-import Handles from "./Handles";
+} from "~/components/ui/tooltip";
+import { useSidebar } from "~/hooks";
+import type { CustomNodeProps } from "~/lib/types";
+import Handles from "./handles";
 
-const Terminal = (props: CustomNodeProps) => {
+const Connector = (props: CustomNodeProps) => {
 	const { openSidebar } = useSidebar();
 
 	return (
@@ -18,14 +18,14 @@ const Terminal = (props: CustomNodeProps) => {
 					<figure id={props.data.label}>
 						<div
 							onClick={() => openSidebar(props)}
-							className={`h-6 w-6 overflow-hidden whitespace-nowrap bg-${props.data.aspect}-light dark:bg-${props.data.aspect}-dark`}
+							className={`h-8 w-8 overflow-hidden whitespace-nowrap rounded-xl bg-${props.data.aspect}-light dark:bg-${props.data.aspect}-dark`}
 						>
 							<header className="flex h-full w-full items-center justify-center">
 								<p
-									className={`truncate text-center text-xs text-${props.data.aspect}-foreground-light dark:text-${props.data.aspect}-foreground-dark`}
+									className={`truncate text-center text-${props.data.aspect}-foreground-light dark:text-${props.data.aspect}-foreground-dark`}
 								>
 									{props.data.customName === ""
-										? props.data.label.replace("terminal", "T")
+										? props.data.label
 										: props.data.customName}
 								</p>
 							</header>
@@ -46,4 +46,4 @@ const Terminal = (props: CustomNodeProps) => {
 	);
 };
 
-export default Terminal;
+export default Connector;
