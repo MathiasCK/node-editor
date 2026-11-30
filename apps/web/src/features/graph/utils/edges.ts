@@ -205,13 +205,19 @@ export const addEdge = async (
 	const params = getConnectionParams();
 	const user = store.get(sessionUserAtom);
 
+	if (!params) {
+		toast.error("No connection in progress. Refresh the page & try again");
+
+		return null;
+	}
+
 	const currentDate = Date.now();
 	const id = edges.length.toString();
 
 	const newEdge = {
 		...params,
 		// Id needs to be this format for reactflow to render the edge between nodes
-		id: `reactflow__edge-${params!.source}${params!.sourceHandle}-${params!.target}${params!.targetHandle}`,
+		id: `reactflow__edge-${params.source}${params.sourceHandle}-${params.target}${params.targetHandle}`,
 		type: edgeType,
 		data: {
 			id,

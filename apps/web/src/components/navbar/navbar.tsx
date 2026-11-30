@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -137,10 +138,13 @@ export const Navbar = ({ user }: NavbarProps) => {
 			<div className="flex w-full items-center justify-between ">
 				<div className="flex items-center ">
 					<Link href="/" className="cursor-pointer">
-						<img
+						<Image
 							src={`/logo-${resolvedTheme ?? "dark"}.png`}
-							alt="Logo"
-							className="h-14 p-4"
+							alt="Node Editor"
+							width={56}
+							height={56}
+							className="h-14 w-auto p-4"
+							priority
 						/>
 					</Link>
 					{isGraph && (

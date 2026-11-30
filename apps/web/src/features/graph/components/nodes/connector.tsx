@@ -16,7 +16,8 @@ export const Connector = (props: CustomNodeProps) => {
 			<Tooltip>
 				<TooltipTrigger>
 					<figure id={props.data.label}>
-						<div
+						<button
+							type="button"
 							onClick={() => openSidebar(props)}
 							className={`h-8 w-8 overflow-hidden whitespace-nowrap rounded-xl bg-${props.data.aspect}-light dark:bg-${props.data.aspect}-dark`}
 						>
@@ -29,7 +30,7 @@ export const Connector = (props: CustomNodeProps) => {
 										: props.data.customName}
 								</p>
 							</header>
-						</div>
+						</button>
 
 						<Handles nodeId={props.data.label} />
 					</figure>

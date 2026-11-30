@@ -12,7 +12,16 @@ export const Fulfilled = (props: CustomEdgeProps) => {
 	const pathData = `M${props.sourceX},${props.sourceY} L${midX1},${midY1} L${midX2},${midY2} L${props.targetX},${props.targetY}`;
 
 	return (
-		<g onClick={() => openSidebar({ ...props, type: "fulfilled" })}>
+		// biome-ignore lint/a11y/useSemanticElements: a <button> is not valid inside an <svg>
+		<g
+			role="button"
+			tabIndex={0}
+			onClick={() => openSidebar({ ...props, type: "fulfilled" })}
+			onKeyDown={(event) => {
+				if (event.key === "Enter" || event.key === " ")
+					openSidebar({ ...props, type: "fulfilled" });
+			}}
+		>
 			<defs>
 				<marker
 					id="fulfilledhead"

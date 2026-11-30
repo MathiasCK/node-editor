@@ -8,7 +8,8 @@ export const Block = (props: CustomNodeProps) => {
 
 	return (
 		<figure id={props.data.label}>
-			<div
+			<button
+				type="button"
 				onClick={() => openSidebar(props)}
 				className={`min-h-12 w-24 rounded-xl bg-${props.data.aspect}-light dark:bg-${props.data.aspect}-dark`}
 			>
@@ -21,7 +22,7 @@ export const Block = (props: CustomNodeProps) => {
 							: props.data.customName}
 					</p>
 				</header>
-			</div>
+			</button>
 			<Handles nodeId={props.data.label} />
 		</figure>
 	);

@@ -42,7 +42,7 @@ export const getReadableRelation = (type: RelationType): string | null => {
 };
 
 export const getNodeRelationLabel = (node: Node): string =>
-	`${node.data.customName === "" ? `${capitalizeFirstLetter(node.type!)}_${node.id} (type: ${node.type}, aspect: ${node.data.aspect})` : node.data.customName.replace(" ", "_")}`;
+	`${node.data.customName === "" ? `${capitalizeFirstLetter(node.type ?? "")}_${node.id} (type: ${node.type}, aspect: ${node.data.aspect})` : node.data.customName.replace(" ", "_")}`;
 
 export const generateNewNodeId = (currentId: string): string => {
 	if (isBlock(currentId)) {

@@ -70,9 +70,9 @@ const UploadFileDialog = () => {
 				reader.onload = (e: ProgressEvent<FileReader>) => {
 					try {
 						if (file.name === "nodes.json") {
-							dataToUpload.nodes = JSON.parse(e.target!.result as string);
+							dataToUpload.nodes = JSON.parse(e.target?.result as string);
 						} else {
-							dataToUpload.edges = JSON.parse(e.target!.result as string);
+							dataToUpload.edges = JSON.parse(e.target?.result as string);
 						}
 						resolve();
 					} catch (error) {
@@ -145,7 +145,7 @@ const UploadFileDialog = () => {
 			if (uploadedNodes && uploadedEdges) {
 				setDialogOpen(false);
 			}
-		} catch (error) {
+		} catch (_error) {
 			toast.error("There was an error processing the files");
 		}
 	};
@@ -185,7 +185,7 @@ const UploadFileDialog = () => {
 							<input
 								type="file"
 								onBlur={onBlur}
-								onChange={(e) => onChange([...e.target.files!])}
+								onChange={(e) => onChange([...(e.target.files ?? [])])}
 								multiple
 								required
 							/>

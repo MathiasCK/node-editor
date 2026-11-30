@@ -312,25 +312,22 @@ export const CurrentNode: FC<Props> = ({ currentNode }) => {
 								Add
 							</Button>
 						</div>
-						{currentNode.data.customAttributes.length > 0 && (
-							<>
-								{currentNode.data.customAttributes.map((attr, i) => (
-									<div
-										key={i}
-										className="my-2 flex items-center text-muted-foreground"
-									>
-										<Trash
-											onClick={() => deleteCustomAttribute(attr)}
-											size={10}
-											className="text-md mr-2 font-semibold hover:cursor-pointer hover:text-white"
-										/>
-										<p className="text-sm ">
-											{attr.name}: {attr.value}
-										</p>
-									</div>
-								))}
-							</>
-						)}
+						{currentNode.data.customAttributes.length > 0 &&
+							currentNode.data.customAttributes.map((attr, i) => (
+								<div
+									key={i}
+									className="my-2 flex items-center text-muted-foreground"
+								>
+									<Trash
+										onClick={() => deleteCustomAttribute(attr)}
+										size={10}
+										className="text-md mr-2 font-semibold hover:cursor-pointer hover:text-white"
+									/>
+									<p className="text-sm ">
+										{attr.name}: {attr.value}
+									</p>
+								</div>
+							))}
 					</form>
 				</Form>
 			</ScrollArea>

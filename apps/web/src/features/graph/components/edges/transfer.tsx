@@ -12,7 +12,16 @@ export const Transfer = (props: CustomEdgeProps) => {
 	const pathData = `M${props.sourceX},${props.sourceY} L${midX1},${midY1} L${midX2},${midY2} L${props.targetX},${props.targetY}`;
 
 	return (
-		<g onClick={() => openSidebar({ ...props, type: "transfer" })}>
+		// biome-ignore lint/a11y/useSemanticElements: a <button> is not valid inside an <svg>
+		<g
+			role="button"
+			tabIndex={0}
+			onClick={() => openSidebar({ ...props, type: "transfer" })}
+			onKeyDown={(event) => {
+				if (event.key === "Enter" || event.key === " ")
+					openSidebar({ ...props, type: "transfer" });
+			}}
+		>
 			<defs>
 				<marker
 					id="transferhead"

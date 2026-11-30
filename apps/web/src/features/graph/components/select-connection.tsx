@@ -29,7 +29,7 @@ export const SelectConnection = () => {
 		const newNodeRelations: NodeRelation[] = [];
 
 		if (edgeType === EdgeType.Part) {
-			const sourceNode = nodes.find((node) => node.id === params!.source);
+			const sourceNode = nodes.find((node) => node.id === params?.source);
 
 			if (
 				sourceNode?.data?.directPartOf &&
@@ -46,41 +46,41 @@ export const SelectConnection = () => {
 			}
 
 			newNodeRelations.push({
-				nodeId: params!.target as string,
+				nodeId: params?.target as string,
 				relations: {
 					directParts: {
-						id: params!.source as string,
+						id: params?.source as string,
 					},
 					children: {
-						id: params!.source as string,
+						id: params?.source as string,
 					},
 				},
 			});
 
 			newNodeRelations.push({
-				nodeId: params!.source as string,
+				nodeId: params?.source as string,
 				relation: {
-					parent: params!.target as string,
-					directPartOf: params!.target as string,
+					parent: params?.target as string,
+					directPartOf: params?.target as string,
 				},
 			});
 		}
 
 		if (edgeType === EdgeType.Connected) {
 			newNodeRelations.push({
-				nodeId: params!.source as string,
+				nodeId: params?.source as string,
 				relations: {
 					connectedTo: {
-						id: params!.target as string,
+						id: params?.target as string,
 					},
 				},
 			});
 
 			newNodeRelations.push({
-				nodeId: params!.target as string,
+				nodeId: params?.target as string,
 				relations: {
 					connectedBy: {
-						id: params!.source as string,
+						id: params?.source as string,
 					},
 				},
 			});
@@ -88,19 +88,19 @@ export const SelectConnection = () => {
 
 		if (edgeType === EdgeType.Fulfilled) {
 			newNodeRelations.push({
-				nodeId: params!.source as string,
+				nodeId: params?.source as string,
 				relations: {
 					fulfilledBy: {
-						id: params!.target as string,
+						id: params?.target as string,
 					},
 				},
 			});
 
 			newNodeRelations.push({
-				nodeId: params!.target as string,
+				nodeId: params?.target as string,
 				relations: {
 					fulfills: {
-						id: params!.source as string,
+						id: params?.source as string,
 					},
 				},
 			});
@@ -112,7 +112,7 @@ export const SelectConnection = () => {
 
 	useEffect(() => {
 		setEdgeType(null);
-	}, [dialogOpen, setEdgeType]);
+	}, [setEdgeType]);
 
 	return (
 		<Dialog open={dialogOpen}>
@@ -124,6 +124,7 @@ export const SelectConnection = () => {
 				</DialogHeader>
 				<div className="flex h-full w-full flex-col items-center justify-center">
 					<button
+						type="button"
 						className={cn(
 							`${buttonVariants.edge} border-green-400 text-green-400 hover:bg-green-400 `,
 							{
@@ -137,6 +138,7 @@ export const SelectConnection = () => {
 					</button>
 					{!blockConnection && (
 						<button
+							type="button"
 							className={cn(
 								`${buttonVariants.edge} border-2 border-connected text-connected hover:bg-connected`,
 								{
@@ -151,6 +153,7 @@ export const SelectConnection = () => {
 					)}
 					{blockConnection && (
 						<button
+							type="button"
 							className={cn(
 								`${buttonVariants.edge} border-dotted border-amber-300 text-amber-300 hover:bg-amber-300`,
 								{

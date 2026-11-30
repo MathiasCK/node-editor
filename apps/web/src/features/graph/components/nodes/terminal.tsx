@@ -16,7 +16,8 @@ export const Terminal = (props: CustomNodeProps) => {
 			<Tooltip>
 				<TooltipTrigger>
 					<figure id={props.data.label}>
-						<div
+						<button
+							type="button"
 							onClick={() => openSidebar(props)}
 							className={`h-6 w-6 overflow-hidden whitespace-nowrap bg-${props.data.aspect}-light dark:bg-${props.data.aspect}-dark`}
 						>
@@ -29,7 +30,7 @@ export const Terminal = (props: CustomNodeProps) => {
 										: props.data.customName}
 								</p>
 							</header>
-						</div>
+						</button>
 
 						<Handles nodeId={props.data.label} />
 					</figure>

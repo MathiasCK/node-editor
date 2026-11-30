@@ -32,7 +32,7 @@ export const handleNewNodeRelations = (newNodeRelations: NodeRelation[]) => {
 		if (relation.relation) {
 			Object.keys(relation.relation).forEach((keyToUpdate) => {
 				// Update the node with the new relation
-				nodeToUpdate.data[keyToUpdate] = relation.relation![keyToUpdate];
+				nodeToUpdate.data[keyToUpdate] = relation.relation?.[keyToUpdate];
 			});
 		}
 
@@ -42,7 +42,7 @@ export const handleNewNodeRelations = (newNodeRelations: NodeRelation[]) => {
 				// Update the node with the new relation
 				nodeToUpdate.data[r] = [
 					...(nodeToUpdate.data[r] ?? []),
-					relation.relations![r],
+					relation.relations?.[r],
 				];
 			});
 		}
@@ -104,7 +104,10 @@ export const updateNodeRelations = async (
 	const nodes = getNodes();
 
 	// Deleting a terminal -> terminal connection
-	if (isTerminal(currentEdge.source!) && isTerminal(currentEdge.target!)) {
+	if (
+		isTerminal(currentEdge.source ?? "") &&
+		isTerminal(currentEdge.target ?? "")
+	) {
 		const sourceTerminal = nodes.find(
 			(terminal) => terminal.id === currentEdge.source,
 		);
@@ -131,7 +134,10 @@ export const updateNodeRelations = async (
 	}
 
 	// Deleting a terminal -> block connection
-	if (isTerminal(currentEdge.source!) && isBlock(currentEdge.target!)) {
+	if (
+		isTerminal(currentEdge.source ?? "") &&
+		isBlock(currentEdge.target ?? "")
+	) {
 		const terminal = nodes.find((node) => node.id === currentEdge.source);
 		const block = nodes.find((node) => node.id === currentEdge.target);
 
@@ -156,7 +162,10 @@ export const updateNodeRelations = async (
 	}
 
 	// Deleting a block -> terminal connection
-	if (isTerminal(currentEdge.target!) && isBlock(currentEdge.source!)) {
+	if (
+		isTerminal(currentEdge.target ?? "") &&
+		isBlock(currentEdge.source ?? "")
+	) {
 		const terminal = nodes.find((node) => node.id === currentEdge.target);
 		const block = nodes.find((node) => node.id === currentEdge.source);
 

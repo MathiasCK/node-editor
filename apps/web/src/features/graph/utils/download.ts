@@ -54,8 +54,7 @@ export const mapNodeRelationsToString = (nodes: Node[]): string => {
 
 		for (const key of transformableKeys) {
 			// If key for node.data is empty or not present, skip
-			if (!node.data || !node.data[key] || node.data[key].length === 0)
-				continue;
+			if (!node.data?.[key] || node.data[key].length === 0) continue;
 
 			// If key for node.data is a string (one to one relation), find the node with the id and add the relation
 			if (typeof node.data[key] === "string") {
@@ -95,7 +94,7 @@ export const mapNodeRelationsToString = (nodes: Node[]): string => {
 
 	// Display all nodes with their custom name, type and aspect
 	for (const node of nodes) {
-		str += `imgui:${node.data.customName ? node.data.customName.replace(/ /g, "_") : node.data.label} rdf:type imf:${capitalizeFirstLetter(node.type!)};\n`;
+		str += `imgui:${node.data.customName ? node.data.customName.replace(/ /g, "_") : node.data.label} rdf:type imf:${capitalizeFirstLetter(node.type ?? "")};\n`;
 		str += `    imf:hasAspect imf:${node.data.aspect};\n`;
 		str += `    skos:preLabel "${node.data.customName === "" ? node.data.label : node.data.customName.replace(/ /g, "_")}".\n\n`;
 	}

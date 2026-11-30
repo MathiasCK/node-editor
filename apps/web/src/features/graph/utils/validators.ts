@@ -11,7 +11,7 @@ export const validateJsonFiles = async (
 			try {
 				const text = await file.text();
 				JSON.parse(text);
-			} catch (error) {
+			} catch (_error) {
 				return "One or more files are not valid JSON";
 			}
 		}
