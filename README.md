@@ -37,7 +37,6 @@ node-editor/
 │       ├── Models/ DAL/           #    EF Core entities · DB, JWT, hashing, seeding
 │       └── appsettings*.json      #    ⚠️ no secrets — see Getting started
 │
-├── .github/workflows/ci.yml       # ✅ lint · typecheck · build · dotnet test
 ├── turbo.json                     # ⚙️ task pipeline
 ├── biome.json                     # 🧹 formatter + linter
 ├── tsconfig.base.json             # 🧬 shared TS config

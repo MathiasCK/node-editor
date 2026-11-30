@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Trash } from "lucide-react";
-import { type FC, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -47,7 +47,7 @@ import {
 } from "~/lib/types";
 import { cn } from "~/lib/utils";
 
-interface Props {
+export interface CurrentNodeProps {
 	currentNode: CustomNodeProps;
 }
 
@@ -56,7 +56,7 @@ const customAttributeSchema = z.object({
 	value: z.string().min(1, "Value must contain at least 1 character(s)"),
 });
 
-export const CurrentNode: FC<Props> = ({ currentNode }) => {
+export const CurrentNode = ({ currentNode }: CurrentNodeProps) => {
 	const displayName = capitalizeFirstLetter(
 		currentNode?.data?.customName
 			? currentNode?.data?.customName

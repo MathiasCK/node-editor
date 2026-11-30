@@ -1,9 +1,10 @@
-import type { FC } from "react";
 import { Handle, Position } from "reactflow";
 
-export const Handles: FC<{
+export interface HandlesProps {
 	nodeId: string;
-}> = ({ nodeId }) => {
+}
+
+export const Handles = ({ nodeId }: HandlesProps) => {
 	return (
 		<>
 			<Handle

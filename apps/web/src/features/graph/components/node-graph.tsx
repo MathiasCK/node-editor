@@ -56,22 +56,24 @@ export const NodeGraph = ({ initialNodes, initialEdges }: NodeGraphProps) => {
 	}, [initialNodes, initialEdges, setNodes, setEdges]);
 
 	return (
-		<ReactFlow
-			nodes={nodes}
-			edges={edges}
-			onNodesChange={onNodesChange}
-			onEdgesChange={onEdgesChange}
-			onConnect={onConnect}
-			nodeTypes={nodeTypes as unknown as NodeTypes}
-			edgeTypes={edgeTypes as unknown as EdgeTypes}
-			onNodeDragStop={(_, node) => updateNode(node.id)}
-		>
-			<Sidebar />
-			<SelectConnection />
-			<Controls />
-			<MiniMap />
-			<Background gap={12} size={1} />
-		</ReactFlow>
+		<main className="h-screen w-screen">
+			<ReactFlow
+				nodes={nodes}
+				edges={edges}
+				onNodesChange={onNodesChange}
+				onEdgesChange={onEdgesChange}
+				onConnect={onConnect}
+				nodeTypes={nodeTypes as unknown as NodeTypes}
+				edgeTypes={edgeTypes as unknown as EdgeTypes}
+				onNodeDragStop={(_, node) => updateNode(node.id)}
+			>
+				<Sidebar />
+				<SelectConnection />
+				<Controls />
+				<MiniMap />
+				<Background gap={12} size={1} />
+			</ReactFlow>
+		</main>
 	);
 };
 

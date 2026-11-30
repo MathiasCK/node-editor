@@ -49,11 +49,11 @@ src/
 
 [`lib/api.ts`](src/lib/api.ts) is the **only** file that knows the .NET API exists — one `ofetch` instance plus `authedApi(token)`. Above it, the routers in [`data/routes`](src/data/routes) expose typed procedures built on three bases, mirroring the API's own attributes:
 
-| Procedure | Mirrors |
-| --- | --- |
-| `publicProcedure` | only `POST /api/auth/login` |
-| `authedProcedure` | `[Authorize]` |
-| `adminProcedure` | `[Authorize(Roles = "admin")]` |
+| Procedure         | Mirrors                        |
+| ----------------- | ------------------------------ |
+| `publicProcedure` | only `POST /api/auth/login`    |
+| `authedProcedure` | `[Authorize]`                  |
+| `adminProcedure`  | `[Authorize(Roles = "admin")]` |
 
 Every upstream call goes through `tryCatch` from `@mckio/utils`, and failures become typed `RPCError`s rather than leaking a .NET stack trace.
 
@@ -67,7 +67,7 @@ const nodes = await rpc.nodes.list();
 
 ## 🍪 Auth
 
-The JWT lives in an **httpOnly cookie**, not `localStorage` — that's what lets a server component call the API on the user's behalf. [`lib/session.ts`](src/lib/session.ts) reads the claims with zod *without* verifying the signature: nothing there is a security decision, and the API re-validates the token on every request.
+The JWT lives in an **httpOnly cookie**, not `localStorage` — that's what lets a server component call the API on the user's behalf. [`lib/session.ts`](src/lib/session.ts) reads the claims with zod _without_ verifying the signature: nothing there is a security decision, and the API re-validates the token on every request.
 
 `proxy.ts` gates routes on the cookie's presence only. The real authorisation is the procedure middleware and the API itself.
 
@@ -75,20 +75,20 @@ The JWT lives in an **httpOnly cookie**, not `localStorage` — that's what lets
 
 Declared and documented in [`src/lib/env.ts`](src/lib/env.ts) — there is no `.env.example`, the schema is the documentation.
 
-| Variable | Required | What it's for |
-| --- | --- | --- |
-| `API_URL` | ✅ | Origin of `@node-editor/api`, read server-side only |
-| `NEXT_PUBLIC_SITE_URL` | — | Public origin for canonical URLs (defaults to `http://localhost:3000`) |
+| Variable               | Required | What it's for                                                          |
+| ---------------------- | -------- | ---------------------------------------------------------------------- |
+| `API_URL`              | ✅       | Origin of `@node-editor/api`, read server-side only                    |
+| `NEXT_PUBLIC_SITE_URL` | —        | Public origin for canonical URLs (defaults to `http://localhost:3000`) |
 
 Anything new must also be added to the `env` allowlist in [`turbo.json`](../../turbo.json), or Turbo caches a build without it.
 
 ## 🧰 Scripts
 
-| Command | What it does |
-| --- | --- |
-| `bun run dev` | `next dev --experimental-https` on https://localhost:3000 |
-| `bun run build` · `bun run start` | Production build · serve it |
-| `bun run typecheck` | `tsc --noEmit` |
+| Command                           | What it does                                              |
+| --------------------------------- | --------------------------------------------------------- |
+| `bun run dev`                     | `next dev --experimental-https` on https://localhost:3000 |
+| `bun run build` · `bun run start` | Production build · serve it                               |
+| `bun run typecheck`               | `tsc --noEmit`                                            |
 
 > Running `bun run start` against the local API needs `API_URL=http://localhost:5000`, since production mode won't accept the self-signed development certificate.
 

@@ -1,4 +1,3 @@
-import type { FC } from "react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { ScrollArea } from "~/components/ui/scroll-area";
@@ -25,11 +24,11 @@ import { updateNodeConnectionData } from "~/features/graph/utils/nodes";
 import { type CustomEdgeProps, EdgeType } from "~/lib/types";
 import { cn } from "~/lib/utils";
 
-interface Props {
+export interface CurrentEdgeProps {
 	currentEdge: CustomEdgeProps;
 }
 
-export const CurrentEdge: FC<Props> = ({ currentEdge }) => {
+export const CurrentEdge = ({ currentEdge }: CurrentEdgeProps) => {
 	const { openSidebar, closeSidebar } = useSidebar();
 	const nodes = useNodes();
 
