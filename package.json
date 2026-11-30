@@ -1,7 +1,7 @@
 {
 	"name": "@node-editor",
 	"private": true,
-	"description": "Monorepo for Node Editor 3900 — the graph editor web app and the .NET API that persists it.",
+	"description": "Monorepo for Node Editor 3900 \u2014 the graph editor web app and the .NET API that persists it.",
 	"keywords": [
 		"node-editor",
 		"graph",
@@ -28,9 +28,12 @@
 		"test": "turbo run test",
 		"web": "bun run dev --filter=@node-editor/web",
 		"api": "bun run dev --filter=@node-editor/api",
-		"api:test": "bun run --filter=@node-editor/api test"
+		"api:test": "bun run --filter=@node-editor/api test",
+		"lint": "biome check .",
+		"format": "biome check --write ."
 	},
 	"devDependencies": {
-		"turbo": "^2.3.3"
+		"@biomejs/biome": "2.6.9",
+		"turbo": "^2.11.13"
 	}
 }
