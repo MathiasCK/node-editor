@@ -5,7 +5,7 @@ import { rpc } from "#rpc";
 import { reportFailure } from "~/features/graph/actions/report";
 import { getEdges, setEdges } from "~/features/graph/hooks";
 import { updateNodeRelations } from "~/features/graph/utils/nodes";
-import { startLoading, stopLoading } from "~/hooks";
+import { startLoading, stopLoading } from "~/hooks/useLoading";
 import type { EdgeType, EdgeWithEdgeId } from "~/lib/types";
 
 const refreshEdges = async () => {

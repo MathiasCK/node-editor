@@ -5,7 +5,7 @@ import { rpc } from "#rpc";
 import { deleteEdge } from "~/features/graph/actions/edges";
 import { reportFailure } from "~/features/graph/actions/report";
 import { getEdges, getNodes, setNodes } from "~/features/graph/hooks";
-import { startLoading, stopLoading } from "~/hooks";
+import { startLoading, stopLoading } from "~/hooks/useLoading";
 import type { UpdateNode } from "~/lib/types";
 
 const refreshNodes = async () => {

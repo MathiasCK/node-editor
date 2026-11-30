@@ -1,6 +1,6 @@
 "use client";
 
-import { useLoading } from "~/hooks";
+import { useLoading } from "~/hooks/useLoading";
 
 export const Loader = () => {
 	const isLoading = useLoading();

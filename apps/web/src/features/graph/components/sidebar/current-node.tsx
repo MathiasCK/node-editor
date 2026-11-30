@@ -38,7 +38,7 @@ import {
 	getReadableRelation,
 } from "~/features/graph/utils";
 import { getNodeRelations } from "~/features/graph/utils/nodes";
-import { useDebounce } from "~/hooks";
+import { useDebounce } from "~/hooks/useDebounce";
 import {
 	AspectType,
 	type CustomAttribute,
