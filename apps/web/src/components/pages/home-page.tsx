@@ -84,4 +84,3 @@ export const HomePage = () => {
 		</ThemeProvider>
 	);
 };
-

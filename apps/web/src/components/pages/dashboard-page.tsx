@@ -48,4 +48,3 @@ export const DashboardPage = () => {
 		</Tabs>
 	);
 };
-
