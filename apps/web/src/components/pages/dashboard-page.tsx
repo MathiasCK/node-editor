@@ -1,3 +1,5 @@
+"use client";
+
 import { useQuery } from "@tanstack/react-query";
 import { fetchAllUsers } from "~/api/auth";
 import Register from "~/components/ui/Register";
@@ -6,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { columns } from "~/components/ui/Users/Columns";
 import { DataTable } from "~/components/ui/Users/DataTable";
 
-const Dashboard = () => {
+export const DashboardPage = () => {
 	const { data, error, isRefetching, refetch } = useQuery({
 		queryKey: ["users"],
 		queryFn: fetchAllUsers,
@@ -47,4 +49,3 @@ const Dashboard = () => {
 	);
 };
 
-export default Dashboard;
