@@ -73,7 +73,7 @@ node-editor/
 4. **Point the web app at the API** — create `apps/web/.env.local`:
 
    ```bash
-   API_URL=https://localhost:8081
+   API_URL=https://localhost:8080
    ```
 
    Every variable is declared and documented in [`apps/web/src/lib/env.ts`](apps/web/src/lib/env.ts).
@@ -86,8 +86,8 @@ node-editor/
 
    |     |                                                     |
    | --- | --------------------------------------------------- |
-   | Web | https://localhost:3000                              |
-   | API | https://localhost:8081 (also http://localhost:8080) |
+   | Web | https://localhost:3000 |
+   | API | https://localhost:8080 |
 
 ### 🔑 Signing in
 

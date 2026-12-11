@@ -73,7 +73,7 @@ bun run --filter=@node-editor/api db:reset   # delete it; it reseeds on next sta
 
 | Command | What it does |
 | --- | --- |
-| `bun run dev` | `dotnet watch run` on the **https** profile — https://localhost:8081 and http://localhost:8080 |
+| `bun run dev` | `dotnet watch run` on the **https** profile — https://localhost:8080 |
 | `bun run build` · `bun run start` | Build · publish Release and run it |
 | `bun run test` | The xUnit suite |
 | `bun run restore` | `dotnet restore` |
@@ -88,5 +88,7 @@ bun run --filter=@node-editor/api db:reset   # delete it; it reseeds on next sta
 | `JwtSettings:SecretKey` | user secrets / env | Signs and validates tokens — **required** |
 | `ClientUrl` | `appsettings*.json` | The single origin allowed by the `AllowNextApp` CORS policy |
 | `ConnectionStrings:DbConnection` | `appsettings*.json` | SQLite file path |
+| `applicationUrl` | [`Properties/launchSettings.json`](Properties/launchSettings.json) | The URL `dotnet run`/`dotnet watch` binds — port **8080** on both profiles, `https` or `http` depending on which one you launch |
+| `ASPNETCORE_URLS` | env | Overrides the above outside development (containers, deploys) |
 
-HTTPS redirection and HSTS are enabled **outside development only**, so both ports stay usable locally.
+HTTPS redirection and HSTS are enabled **outside development only**, so plain http stays usable locally via the `http` profile.
