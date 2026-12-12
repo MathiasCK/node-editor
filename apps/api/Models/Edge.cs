@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using server.DAL;
+using api.DAL;
 
-namespace server.Models;
+namespace api.Models;
 
 public class Edge
 {

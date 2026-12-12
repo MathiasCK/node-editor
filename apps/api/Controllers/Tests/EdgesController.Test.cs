@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using server.Controllers;
-using server.DAL;
-using server.Models;
+using api.Controllers;
+using api.DAL;
+using api.Models;
 using Xunit;
 using Moq;
 

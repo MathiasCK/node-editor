@@ -1,6 +1,6 @@
-using server.Models;
+using api.Models;
 
-namespace server.DAL
+namespace api.DAL
 {
   public class DbInit
   {

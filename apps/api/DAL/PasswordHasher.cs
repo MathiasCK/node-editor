@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace server.DAL;
+namespace api.DAL;
 
 public class PasswordHasher
 {

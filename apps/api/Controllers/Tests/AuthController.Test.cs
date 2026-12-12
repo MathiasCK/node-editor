@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Configuration;
-using server.Controllers;
-using server.DAL;
-using server.Models;
+using api.Controllers;
+using api.DAL;
+using api.Models;
 using Xunit;
 
 public class AuthControllerTest

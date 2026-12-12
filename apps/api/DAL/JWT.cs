@@ -1,10 +1,10 @@
 using System.Text;
-using server.Models;
+using api.Models;
 using System.IdentityModel.Tokens.Jwt;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
 
-namespace server.DAL;
+namespace api.DAL;
 
 public class JWT
 {

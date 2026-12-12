@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using server.DAL;
-using server.Models;
+using api.DAL;
+using api.Models;
 
-namespace server.Controllers;
+namespace api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

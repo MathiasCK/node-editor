@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using server.DAL;
+using api.DAL;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
